@@ -1,5 +1,8 @@
+"use client";
+import Link from 'next/link'
+import ContactIcon from '../assets/ContactusB.svg'
 import React from 'react'
-import Image from 'next/image' // ✅ Next.js optimized image
+import Image from 'next/image'
 import ConstructionImg from '../assets/aboutcontact.svg'
 
 const CenteredColumns = () => {
@@ -11,13 +14,13 @@ const CenteredColumns = () => {
           "linear-gradient(to right, #F6F6E2 0%, #F6F6E2 28%, rgba(255,255,255,0.2) 38%, rgba(255,255,255,0.1) 44%, #DBFFFA 62%, #DBFFFA 100%)",
       }}
     >
-      <div className="bg-teal-600 rounded-2xl shadow-xl flex flex-col lg:flex-row items-center p-6 max-w-6xl w-full">
+      <div className="bg-teal-600 rounded-2xl shadow-xl flex flex-col lg:flex-row items-center p-6 max-w-7xl w-full">
         {/* Left Column */}
         <div className="w-full lg:w-1/2 flex justify-center items-center p-6">
-          <div className="bg-gray-100 rounded-xl shadow-lg w-full h-80 flex items-center justify-center !m-10 overflow-hidden">
+          <div className="bg-white rounded-xl shadow-lg w-full h-80 flex items-center justify-center !m-10 overflow-hidden">
             <Image
               src={ConstructionImg}
-              alt="Partnership"
+              alt="Construction Partnership"
               width={500}
               height={400}
               className="object-contain"
@@ -28,23 +31,25 @@ const CenteredColumns = () => {
 
         {/* Right Column */}
         <div className="w-full lg:w-1/2 text-white flex-1 !p-6 text-center lg:text-left">
-          <h2 className="!text-4xl !font-black mb-2">PARTNERSHIP</h2>
-          <h3 className="!text-3xl !font-extrabold mb-4">BECOME OUR PARTNER</h3>
-          <p className="mb-6 !mt-10">
-            Join forces with <span className="font-bold">[COMPANY NAME]</span> and benefit from our expertise and innovative approach.
-            We offer exciting partnership opportunities that drive mutual growth and success.
+          <h3 className="!text-4xl !font-extrabold md:!mt-2 mb-4 tracking-widest">BUILD WITH JASC</h3>
+          <p className="mb-6 !mt-4">
+            Looking to design and build your dream home? <span className="font-bold">JASC</span> brings together expert architects and construction professionals to turn your vision into a lasting structure. From planning to finishing, we ensure every detail reflects your style and meets the highest standards of quality.
           </p>
-          <div className="bg-[#f5f5dc] text-black font-semibold px-10 sm:px-6 !py-0  !mr-10 !mt-10 rounded-full shadow-md">
-            <div className="flex justify-between items-center px-4 sm:px-2">
-              <button className="bg-[#f5f5dc] !text-gray-500 !pl-8 sm:!pl-4 !text-sm sm:!text-base md:!text-lg">
-                Contact Us
-              </button>
-              <button className="!bg-black !text-[#f5f5dc] !px-6 sm:!px-4 !py-3 md:!py-4 !m-2 !rounded-full hover:bg-gray-800 transition-shadow shadow !text-sm sm:!text-base md:!text-lg">
-                Support
-              </button>
-            </div>
-          </div>
+          <p className="!mb-6">
+            Get in touch with our team to discuss your home design and construction needs. Together, we’ll create a space that’s built to inspire comfort, beauty, and value.
+          </p>
+          <div className="!mx-5 !mb-5 !mt-1">
+                   <Link
+  href="/contact"
+  className="flex lg:flex items-center justify-center gap-3 !px-8 xl:!px-12 !py-4 rounded-xl cursor-pointer bg-[#f5f5dc] !text-teal-600 transition-all duration-300 hover:scale-105 hover:from-teal-700 hover:to-teal-800 shadow-md hover:shadow-lg text-base xl:!text-xl font-semibold"
+>
+  <Image src={ContactIcon} alt="Contact Icon" width={40} height={40} />
+  <span>Contact Us</span>
+</Link>
 
+
+            
+                  </div>
         </div>
 
       </div>

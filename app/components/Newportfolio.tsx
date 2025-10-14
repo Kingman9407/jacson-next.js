@@ -1,20 +1,21 @@
-'use client';
+"use client";
 
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 
 // Import course images
 import craftImg from '../assets/portfolio1.svg';
-import cssAnimationImg from '../assets/css-animation-course.jpg';
-import svgFiltersImg from '../assets/svg-filters-course.jpg';
-import scrollAnimationImg from '../assets/scroll-animation-course.jpg';
+import cssAnimationImg from '../assets/portfolio1.svg';
+import svgFiltersImg from '../assets/portfolio1.svg';
+import scrollAnimationImg from '../assets/portfolio1.svg';
+import type { StaticImageData } from 'next/image';
 
 interface CourseItem {
   id: string;
   title: string;
   description: string;
   icon: React.ReactNode;
-  image: any; // Next.js StaticImageData type
+  image: StaticImageData; // Next.js StaticImageData type
 }
 
 const AnimatedHoverDisclosures = () => {
@@ -165,15 +166,13 @@ const AnimatedHoverDisclosures = () => {
             {/* Header */}
             <div className="text-center mb-16 max-w-4xl px-8">
               <h1
-                className="text-4xl md:text-6xl font-bold mb-4"
+                className="text-4xl md:text-6xl font-bold !mb-4"
                 style={{ fontSize: 'clamp(22px, 4.25vw, 68px)' }}
               >
-                the craft of ui
+                Explore Our Works
               </h1>
-              <p className="max-w-[74ch] leading-6 opacity-80 text-balance">
-                Unlock the art and science of interface development. This isn't just about pushing
-                pixels or following documentation — it's about mastering the tools, understanding the
-                nuances, and shaping experiences with intention.
+              <p className="max-w-5xl leading-6 opacity-80 text-balance !mb-5">
+               Step into our gallery and discover the dedication, creativity, and attention to detail that define every structure we build.
               </p>
             </div>
 
@@ -291,7 +290,7 @@ const AnimatedHoverDisclosures = () => {
             {isMobile && (
               <div className="w-full max-w-md px-4">
                 <ul
-                  className="list-none p-0 m-0 gap-3 w-full"
+                  className="list-none !p-4 m-0 gap-3 w-full"
                   style={{
                     display: 'grid',
                     gridTemplateRows: getGridRows(),

@@ -6,6 +6,7 @@ import AboutThird from "./components/aboutthird";
 import AboutFourth from "./components/aboutforth";
 import AboutFifth from "./components/aboutfifth"; 
 import AboutSixth from "./components/aboutsixth";
+import Footer from "../components/footer";
 
 
 
@@ -19,6 +20,7 @@ export default function About() {
       <AboutFourth />
       <AboutFifth />
       <AboutSixth />
+      <Footer />
 
     </main>
   );

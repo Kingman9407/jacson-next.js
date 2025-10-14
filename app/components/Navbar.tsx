@@ -4,7 +4,8 @@ import Link from "next/link"
 import React, { useLayoutEffect, useRef, useEffect, useState } from "react"
 import { gsap } from "gsap"
 import { usePathname } from "next/navigation"
-import logo from "../assets/logo2.svg"
+import logo from "../assets/icons/logob.png"
+import ContactIcon from '../assets/icons/Contactus.svg'; 
 
 const Navbar = () => {
   const pathname = usePathname()
@@ -13,8 +14,6 @@ const Navbar = () => {
   const highlightRef = useRef<HTMLDivElement | null>(null)
   const navbarRef = useRef<HTMLElement | null>(null)
   const mobileMenuRef = useRef<HTMLDivElement | null>(null)
-  const initialized = useRef(false)
-  const activeLinkRef = useRef<HTMLElement | null>(null)
 
   const [isVisible, setIsVisible] = useState(true)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -91,7 +90,7 @@ const Navbar = () => {
         document.body.style.overflow = "hidden"
       } else {
         gsap.to(mobileMenuRef.current, {
-          x: -drawerWidth,
+          x: drawerWidth,
           opacity: 0,
           duration: 0.4,
           ease: "power3.in",
@@ -107,78 +106,116 @@ const Navbar = () => {
     }
   }, [isMobileMenuOpen, drawerWidth])
 
-  // Highlight animation
-  useLayoutEffect(() => {
-    if (!navRef.current) return
+  // Highlight animation - COMPLETELY REWRITTEN
+useLayoutEffect(() => {
+  if (!navRef.current || !navWrapperRef.current || !highlightRef.current) return
 
-    const ctx = gsap.context(() => {
-      const links = navRef.current!.querySelectorAll("li a")
-      if (!links) return
+  const links = navRef.current.querySelectorAll("li a")
+  if (!links || links.length === 0) return
 
-      const activeLink = [...links].find(
-        (link) => link.getAttribute("href") === pathname
-      ) as HTMLElement | null
+  // Copy refs to local variables to prevent stale ref issues
+  const highlightEl = highlightRef.current
+  const navWrapperEl = navWrapperRef.current
+  const linksArr = Array.from(links) as HTMLElement[]
 
-      function moveHighlight(target: HTMLElement, animate = true) {
-        const rect = target.getBoundingClientRect()
-        const wrapperRect = navWrapperRef.current?.getBoundingClientRect()
-        if (wrapperRect && highlightRef.current) {
-          const props = {
-            x: rect.left - wrapperRect.left,
-            y: rect.top - wrapperRect.top,
-            width: rect.width,
-            height: rect.height,
-          }
+  // Find the active link based on current pathname
+  const activeLink = linksArr.find(
+    (link) => link.getAttribute("href") === pathname
+  ) || null
 
-          // reset all link colors first
-          gsap.set(links, { color: "#000" })
+  // Kill all existing animations on setup
+  gsap.killTweensOf([highlightEl, ...linksArr])
 
-          if (animate) {
-            gsap.to(highlightRef.current, { ...props, ease: "power3.out", duration: 0.4 })
-            gsap.to(target, { color: "#fff", duration: 0.3 })
-          } else {
-            gsap.set(highlightRef.current, props)
-            gsap.set(target, { color: "#fff" })
-          }
+  // Set initial state
+  gsap.set(linksArr, { color: "#000" })
 
-          activeLinkRef.current = target
-        }
-      }
+  // Position highlight on active link initially
+  if (activeLink) {
+    const rect = activeLink.getBoundingClientRect()
+    const wrapperRect = navWrapperEl.getBoundingClientRect()
+    
+    gsap.set(highlightEl, {
+      x: rect.left - wrapperRect.left,
+      y: rect.top - wrapperRect.top,
+      width: rect.width,
+      height: rect.height,
+      opacity: 1
+    })
+    gsap.set(activeLink, { color: "#fff" })
+  } else {
+    gsap.set(highlightEl, { opacity: 0 })
+  }
 
-      if (activeLink) {
-        requestAnimationFrame(() => {
-          moveHighlight(activeLink, initialized.current) // animate after first load
-          if (!initialized.current) initialized.current = true
-        })
-      }
+  const moveToActive = () => {
+    if (!activeLink) {
+      gsap.to(highlightEl, { opacity: 0, duration: 0.2, ease: "power2.in" })
+      return
+    }
 
-      const handleMouseEnter = (e: Event) =>
-        moveHighlight(e.currentTarget as HTMLElement)
-      const handleMouseLeave = () => {
-        if (activeLinkRef.current) moveHighlight(activeLinkRef.current)
-      }
+    const rect = activeLink.getBoundingClientRect()
+    const wrapperRect = navWrapperEl.getBoundingClientRect()
 
-      links.forEach((link) => {
-        link.addEventListener("mouseenter", handleMouseEnter)
-        link.addEventListener("mouseleave", handleMouseLeave)
-      })
+    gsap.to(highlightEl, {
+      x: rect.left - wrapperRect.left,
+      y: rect.top - wrapperRect.top,
+      width: rect.width,
+      height: rect.height,
+      opacity: 1,
+      duration: 0.3,
+      ease: "power2.out"
+    })
 
-      return () => {
-        links.forEach((link) => {
-          link.removeEventListener("mouseenter", handleMouseEnter)
-          link.removeEventListener("mouseleave", handleMouseLeave)
-        })
-      }
-    }, navRef)
+    gsap.to(activeLink, { color: "#fff", duration: 0.2, ease: "none" })
+  }
 
-    return () => ctx.revert()
-  }, [pathname])
+  const handleMouseEnter = (e: Event) => {
+    const target = e.currentTarget as HTMLElement
+    const rect = target.getBoundingClientRect()
+    const wrapperRect = navWrapperEl.getBoundingClientRect()
+
+    gsap.killTweensOf([highlightEl, ...linksArr])
+    gsap.set(linksArr, { color: "#000" })
+
+    gsap.to(highlightEl, {
+      x: rect.left - wrapperRect.left,
+      y: rect.top - wrapperRect.top,
+      width: rect.width,
+      height: rect.height,
+      opacity: 1,
+      duration: 0.3,
+      ease: "power2.out"
+    })
+
+    gsap.to(target, { color: "#fff", duration: 0.2, ease: "none" })
+  }
+
+  const handleMouseLeave = () => {
+    gsap.killTweensOf([highlightEl, ...linksArr])
+    gsap.set(linksArr, { color: "#000" })
+    moveToActive()
+  }
+
+  // Add event listeners
+  linksArr.forEach((link) => {
+    link.addEventListener("mouseenter", handleMouseEnter)
+    link.addEventListener("mouseleave", handleMouseLeave)
+  })
+
+  // Cleanup
+  return () => {
+    linksArr.forEach((link) => {
+      link.removeEventListener("mouseenter", handleMouseEnter)
+      link.removeEventListener("mouseleave", handleMouseLeave)
+    })
+    gsap.killTweensOf([highlightEl, ...linksArr])
+  }
+}, [pathname])
 
   return (
     <>
       <nav
         ref={navbarRef}
-        className="fixed top-[10px] left-[15px] right-[15px] max-w-[1920px] bg-white z-50 rounded-xl min-h-[62px] px-5 shadow-md border !border-gray-400 transition-all duration-700 ease-in-out"
+        className="fixed top-[10px] left-[15px] right-[15px] max-w-[1920px] bg-gray-100 z-50 rounded-xl min-h-[62px] px-5 shadow-md border !border-gray-400 transition-all duration-700 ease-in-out"
       >
         <div className="flex items-center justify-between h-full min-h-[65px] !px-4 sm:!px-8 lg:!px-10 xl:!px-14">
           {/* Left: Logo */}
@@ -187,9 +224,9 @@ const Navbar = () => {
               <Image
                 src={logo}
                 alt="Logo"
-                width={150}
-                height={100}
-                className="cursor-pointer object-contain w-24 sm:w-32 lg:w-36 xl:w-40"
+                width={120}
+                height={50}
+                className=""
               />
             </Link>
           </div>
@@ -226,8 +263,8 @@ const Navbar = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="block !px-4 !py-2 rounded-full">
-                  Service
+                <Link href="/service" className="block !px-4 !py-2 rounded-full">
+                  Services
                 </Link>
               </li>
             </ul>
@@ -237,196 +274,143 @@ const Navbar = () => {
           <div className="flex items-center gap-4">
             <Link
               href="/contact"
-              className="hidden lg:flex items-center gap-3 !px-6 xl:!px-10 !py-2 rounded-lg cursor-pointer bg-teal-600 !text-white transition-transform duration-300 hover:scale-105 hover:bg-teal-700 text-sm xl:text-base"
+              className="hidden lg:flex items-center gap-2 !px-6 xl:!px-10 !py-2.5 rounded-xl cursor-pointer bg-gradient-to-r from-teal-600 to-teal-700 !text-white transition-all duration-300 hover:scale-105 hover:from-teal-700 hover:to-teal-800 shadow-md hover:shadow-lg text-sm xl:text-base font-semibold"
             >
+              <Image src={ContactIcon} alt="Contact Icon" width={20} height={20} />
               Contact Us
             </Link>
+
             {/* Mobile Hamburger */}
             <button
               onClick={toggleMobileMenu}
-              className="lg:hidden flex flex-col justify-center items-center w-10 h-10 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors duration-200 focus:outline-none relative"
-              aria-label="Toggle mobile menu"
+              className="lg:hidden w-10 h-10 rounded-lg bg-teal-600 text-white flex items-center justify-center hover:bg-teal-700 transition-colors"
+              aria-label="Open menu"
             >
-              <span
-                className={`block w-5 h-0.5 bg-black transition-all duration-300 absolute ${
-                  isMobileMenuOpen ? "rotate-45" : "translate-y-[-4px]"
-                }`}
-              ></span>
-              <span
-                className={`block w-5 h-0.5 bg-black transition-all duration-300 ${
-                  isMobileMenuOpen ? "opacity-0" : ""
-                }`}
-              ></span>
-              <span
-                className={`block w-5 h-0.5 bg-black transition-all duration-300 absolute ${
-                  isMobileMenuOpen ? "-rotate-45" : "translate-y-[4px]"
-                }`}
-              ></span>
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
             </button>
           </div>
+
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
       <div
         ref={mobileMenuRef}
-        className="lg:hidden fixed top-0 left-0 h-full bg-gradient-to-b from-white to-gray-50 shadow-2xl z-[60] hidden border-r border-gray-200 backdrop-blur-sm"
+        className="lg:hidden fixed top-0 right-0 h-full bg-white/95 backdrop-blur-xl shadow-2xl z-[60] hidden overflow-y-auto border-l border-gray-200/50"
         style={{ 
           width: `${drawerWidth}px`,
-          transform: `translateX(-${drawerWidth}px)`
+          transform: `translateX(${drawerWidth}px)`
         }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 bg-white/80 backdrop-blur-md">
+        <div className="flex items-center justify-between !px-2 !py-2 border-b border-gray-100">
           <Link href="/" className="flex items-center" onClick={closeMobileMenu}>
             <Image
               src={logo}
               alt="Logo"
-              width={140}
-              height={90}
+              width={110}
+              height={75}
               className="cursor-pointer object-contain"
             />
           </Link>
           <button
             onClick={closeMobileMenu}
-            className="p-2 rounded-xl hover:bg-gray-100 transition-all duration-200 hover:rotate-90 bg-gray-50"
+            className="w-10 h-10 rounded-full bg-gray-100 hover:bg-teal-600 text-gray-900 hover:text-white transition-all duration-200 flex items-center justify-center"
             aria-label="Close menu"
           >
-            <svg
-              className="w-6 h-6 text-gray-700"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2.5"
-                d="M6 18L18 6M6 6l12 12"
-              ></path>
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        {/* Menu Content */}
-        <div className="flex flex-col h-full pt-8 pb-6">
-          {/* Navigation Links */}
-          <div className="flex-1 px-6">
-            <div className="mb-6">
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4 px-4">
-                Navigation
-              </h3>
-              <ul className="space-y-3">
-                <li>
-                  <Link
-                    href="/"
-                    className={`block px-5 py-4 rounded-xl text-lg font-medium transition-all duration-300 relative overflow-hidden group ${
-                      pathname === "/"
-                        ? "bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-lg shadow-teal-600/25"
-                        : "text-gray-800 hover:bg-gray-100 hover:shadow-md"
-                    }`}
-                    onClick={closeMobileMenu}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span>Home</span>
-                      <svg className={`w-5 h-5 transition-transform duration-300 ${pathname === "/" ? "translate-x-0" : "translate-x-1 group-hover:translate-x-0"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-                      </svg>
-                    </div>
-                    {pathname !== "/" && (
-                      <div className="absolute inset-0 bg-gradient-to-r from-teal-600/5 to-teal-700/5 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
-                    )}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/about"
-                    className={`block px-5 py-4 rounded-xl text-lg font-medium transition-all duration-300 relative overflow-hidden group ${
-                      pathname === "/about"
-                        ? "bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-lg shadow-teal-600/25"
-                        : "text-gray-800 hover:bg-gray-100 hover:shadow-md"
-                    }`}
-                    onClick={closeMobileMenu}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span>About Us</span>
-                      <svg className={`w-5 h-5 transition-transform duration-300 ${pathname === "/about" ? "translate-x-0" : "translate-x-1 group-hover:translate-x-0"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-                      </svg>
-                    </div>
-                    {pathname !== "/about" && (
-                      <div className="absolute inset-0 bg-gradient-to-r from-teal-600/5 to-teal-700/5 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
-                    )}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/projects"
-                    className={`block px-5 py-4 rounded-xl text-lg font-medium transition-all duration-300 relative overflow-hidden group ${
-                      pathname === "/projects"
-                        ? "bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-lg shadow-teal-600/25"
-                        : "text-gray-800 hover:bg-gray-100 hover:shadow-md"
-                    }`}
-                    onClick={closeMobileMenu}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span>Projects</span>
-                      <svg className={`w-5 h-5 transition-transform duration-300 ${pathname === "/projects" ? "translate-x-0" : "translate-x-1 group-hover:translate-x-0"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-                      </svg>
-                    </div>
-                    {pathname !== "/projects" && (
-                      <div className="absolute inset-0 bg-gradient-to-r from-teal-600/5 to-teal-700/5 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
-                    )}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/services"
-                    className={`block px-5 py-4 rounded-xl text-lg font-medium transition-all duration-300 relative overflow-hidden group ${
-                      pathname === "/services"
-                        ? "bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-lg shadow-teal-600/25"
-                        : "text-gray-800 hover:bg-gray-100 hover:shadow-md"
-                    }`}
-                    onClick={closeMobileMenu}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span>Services</span>
-                      <svg className={`w-5 h-5 transition-transform duration-300 ${pathname === "/services" ? "translate-x-0" : "translate-x-1 group-hover:translate-x-0"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-                      </svg>
-                    </div>
-                    {pathname !== "/services" && (
-                      <div className="absolute inset-0 bg-gradient-to-r from-teal-600/5 to-teal-700/5 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
-                    )}
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
+        {/* Navigation */}
+      <div className="flex flex-col justify-between" style={{ minHeight: 'calc(100vh - 97px)' }}>
+  <nav className="!p-3 !space-y-1">
+    {/* Home */}
+    <Link
+      href="/"
+      className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${
+        pathname === "/"
+          ? "!text-teal-600 font-medium"
+          : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
+      }`}
+      onClick={closeMobileMenu}
+    >
+      Home
+    </Link>
 
-          {/* Footer CTA */}
-          <div className="px-6 pt-6 border-t border-gray-200 bg-gradient-to-r from-gray-50 to-white">
-            <Link
-              href="/contact"
-              className="block w-full px-6 py-4 bg-gradient-to-r from-teal-600 to-teal-700 text-white text-center text-lg font-semibold rounded-2xl hover:from-teal-700 hover:to-teal-800 transition-all duration-300 shadow-lg shadow-teal-600/25 hover:shadow-xl hover:shadow-teal-600/30 hover:scale-105 active:scale-95"
-              onClick={closeMobileMenu}
-            >
-              <span className="flex items-center justify-center gap-3">
-                Contact Us
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                </svg>
-              </span>
-            </Link>
-          </div>
-        </div>
+    <div className="!border !border-gray-200"></div>
+
+    {/* About */}
+    <Link
+      href="/about"
+      className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${
+        pathname === "/about"
+          ? "!text-teal-600 font-medium"
+          : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
+      }`}
+      onClick={closeMobileMenu}
+    >
+      About Us
+    </Link>
+
+    <div className="!border !border-gray-200"></div>
+
+    {/* Projects */}
+    <Link
+      href="/projects"
+      className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${
+        pathname === "/projects"
+          ? "!text-teal-600 font-medium"
+          : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
+      }`}
+      onClick={closeMobileMenu}
+    >
+      Projects
+    </Link>
+
+    <div className="!border !border-gray-200"></div>
+
+    {/* Services */}
+    <Link
+      href="/service"
+      className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${
+        pathname === "/services"
+          ? "!text-teal-600 font-medium"
+          : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
+      }`}
+      onClick={closeMobileMenu}
+    >
+      Services
+    </Link>
+  </nav>
+
+  {/* Footer CTA */}
+  {/* Footer CTA */}
+<div className=" border-t border-gray-100">
+  <Link
+    href="/contact"
+    onClick={closeMobileMenu}
+    className={`flex items-center justify-center gap-3  rounded-xl bg-gradient-to-r from-teal-600 to-teal-700 !text-white !py-3 !mx-2  font-semibold transition-all duration-300 hover:scale-105 hover:from-teal-700 hover:to-teal-800 shadow-md hover:shadow-lg ${
+      pathname === "/contact" ? "ring-2 ring-offset-2 ring-teal-600" : ""
+    }`}
+  >
+    <Image src={ContactIcon} alt="Contact Icon" width={20} height={20} />
+    Contact Us
+  </Link>
+</div>
+
+</div>
+
+
       </div>
 
-      {/* Enhanced Backdrop */}
+      {/* Backdrop */}
       {isMobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-gradient-to-r from-black/60 to-black/40 backdrop-blur-sm z-[55] transition-all duration-300"
+          className="lg:hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[55] transition-opacity duration-300"
           onClick={closeMobileMenu}
         ></div>
       )}

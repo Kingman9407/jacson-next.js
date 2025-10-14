@@ -1,7 +1,9 @@
-'use client'
+"use client";
 import Navbar from "../components/Navbar";
 import ProjectHero from "./components/ProjectHero";
-import ProjectCard from "./components/ProjectCard";
+import ProjectCard from "./components/ProjectGrid";
+import ProjectCard2 from "./components/ProjectGrid2";
+import Footer from "../components/footer";
 
 
 
@@ -11,6 +13,8 @@ export default function Project() {
       <Navbar />
       <ProjectHero />   
       <ProjectCard />
+      <ProjectCard2 />
+      <Footer />
 
     </main>
   );

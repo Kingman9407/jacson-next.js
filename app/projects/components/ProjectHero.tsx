@@ -11,31 +11,23 @@ import slide4 from "../assets/Slide4.svg";
 
 const slides = [
   { image: slide1, title: "TURNING IDEAS INTO LANDMARK" },
-  { image: slide2, title: "SMART & MORDERN PROPERTY DESIGN" },
+  { image: slide2, title: "SMART & MODERN PROPERTY DESIGN" },
   { image: slide3, title: "CRAFT MODERN LIVING SPACES" },
   { image: slide4, title: "WE CREATE AMAZING DESIGNS" },
 ];
 
 interface ProjectHeroProps {
-  padding?: string; // customizable padding
+  padding?: string;
 }
 
-const ProjectHero: React.FC<ProjectHeroProps> = ({ padding = "p-3" }) => {
+const ProjectHeroDesktop: React.FC<ProjectHeroProps> = ({ padding = "p-3" }) => {
   const [current, setCurrent] = useState<number>(0);
   const slideRef = useRef<HTMLDivElement>(null);
 
-  const prevSlide = () => {
-    setCurrent((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
-  };
-
-  const nextSlide = () => {
-    setCurrent((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-  };
+  const nextSlide = () => setCurrent((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 4000);
+    const interval = setInterval(() => nextSlide(), 4000);
     return () => clearInterval(interval);
   }, []);
 
@@ -50,10 +42,8 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({ padding = "p-3" }) => {
   }, [current]);
 
   return (
-    <div className="relative w-[calc(100%-40px)] h-[80vh] overflow-hidden z-10 !mt-25 !mx-[15px] !rounded-4xl">
-      {/* Slide */}
+    <div className="hidden lg:block relative w-[calc(100%-40px)] h-[80vh] overflow-hidden z-10 !mt-25 !mx-[20px] !rounded-4xl">
       <div ref={slideRef} className="relative w-full h-full">
-        {/* Base Image */}
         <Image
           src={slides[current].image}
           alt={`Slide ${current + 1}`}
@@ -61,17 +51,12 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({ padding = "p-3" }) => {
           className="object-cover rounded-xl"
           priority
         />
-
-        {/* Overlay Content inside image container */}
         <div
           className={`absolute inset-0 flex flex-col justify-end items-center text-white text-center ${padding}`}
         >
-          {/* Title */}
-          <h2 className="!text-6xl !font-extralight !leading-loose !mb-5">
+          <h2 className="!text-3xl md:!text-6xl !font-extralight !leading-loose !mb-5">
             {slides[current].title}
           </h2>
-
-          {/* Dots */}
           <div className="flex justify-center gap-3 !mb-5">
             {slides.map((_, index) => (
               <span
@@ -86,6 +71,71 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({ padding = "p-3" }) => {
         </div>
       </div>
     </div>
+  );
+};
+
+const ProjectHeroMobile: React.FC<ProjectHeroProps> = ({ padding = "p-3" }) => {
+  const [current, setCurrent] = useState<number>(0);
+  const slideRef = useRef<HTMLDivElement>(null);
+
+  const nextSlide = () => setCurrent((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+
+  useEffect(() => {
+    const interval = setInterval(() => nextSlide(), 4000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (slideRef.current) {
+      gsap.fromTo(
+        slideRef.current,
+        { autoAlpha: 0, y: 50 },
+        { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out" }
+      );
+    }
+  }, [current]);
+
+  return (
+<div className="block lg:hidden relative overflow-hidden z-10 !mt-25 !mx-2 !rounded-3xl">
+  <div ref={slideRef} className="relative  aspect-[16/10]">
+    <Image
+      src={slides[current].image}
+      alt={`Slide ${current + 1}`}
+      className="object-cover rounded-lg"
+      fill
+      priority
+    />
+    <div
+      className={`absolute inset-0 flex flex-col justify-end items-center text-white text-center ${padding}`}
+    >
+      <h2 className="!text-xl sm:!text-3xl !font-light !leading-snug !mb-3">
+        {slides[current].title}
+      </h2>
+      <div className="flex justify-center gap-2 !mb-3">
+        {slides.map((_, index) => (
+          <span
+            key={index}
+            onClick={() => setCurrent(index)}
+            className={`block h-2 rounded-full cursor-pointer transition-all duration-300 ${
+              index === current ? "bg-white w-4" : "bg-white/40 w-2"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+  );
+};
+
+// Main wrapper that renders both
+const ProjectHero: React.FC<ProjectHeroProps> = (props) => {
+  return (
+    <>
+      <ProjectHeroDesktop {...props} />
+      <ProjectHeroMobile {...props} />
+    </>
   );
 };
 
