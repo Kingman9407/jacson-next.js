@@ -3,13 +3,18 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCar, faBed, faShower, faUser, faCalendarAlt, faCouch } from "@fortawesome/free-solid-svg-icons";
+import { faCar, faBed, faShower, faUser, faCalendarAlt, faCouch, faDoorClosed } from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
 
 // ===== Local Images =====
-import pa1 from "../assets/pa1.jpg";
-import pa2 from "../assets/pa2.jpg";
-import pa3 from "../assets/pa3.jpg";
-import pa4 from "../assets/pa4.jpg";
+import pa1 from "../assets/interior/interior1/pa1.jpg";
+import pa2 from "../assets/interior/interior1/pa2.jpg";
+import pa3 from "../assets/interior/interior1/pa3.jpg";
+import pa4 from "../assets/interior/interior1/pa4.jpg";
+import pa5 from "../assets/interior/interior1/pa5.jpg";
+import pa6 from "../assets/interior/interior1/pa6.jpg";
+import pa7 from "../assets/interior/interior1/pa7.jpg";
+import logo from "../assets/logob.png";
 
 
 // ========== Components ==========
@@ -18,13 +23,13 @@ import pa4 from "../assets/pa4.jpg";
 const VillaCard = () => {
   const title = "SMART MONEY SOLUTIONS";
   const subtitle = "The interior features a sleek, functional workspace built for efficiency.";
-  const tags = ["Modern Workspace", "Quality Interior", "Spa Design"];
-  const location = "Pondicherry";
-  const scope = "Architectural Design";
-  const area = "14650 Sq Ft";
+  const tags = ["Carpentry", "Painting", "Lighting"];
+  const location = "Muthialpet,Pondicherry";
+  const scope = "Office Interior";
+  const area = "789 Sq Ft";
   const status = "Completed";
-  const timeline = "4 Month";
-  const clientName = "Ashok";
+  const timeline = "45 days";
+  const clientName = "Surender";
 
   return (
     <div className="bg-teal-700 rounded-xl !p-6 !mt-20 text-white w-full mx-auto shadow-lg">
@@ -68,7 +73,7 @@ const InfoBlock = ({ label, value }: { label: string; value?: string }) => (
 
 // ========== Image Gallery ==========
 const ImageGallery = () => {
-  const images = [pa1, pa2, pa3, pa4];
+  const images = [pa1, pa6, pa3, pa7, pa2, pa5, pa4];
   const [selectedIndex, setSelectedIndex] = useState(0);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -90,57 +95,60 @@ const ImageGallery = () => {
   };
 
   return (
-    <div className="rounded-lg !pt-3 !my-6">
-      <div className="mb-4 flex items-center justify-center bg-gray-100 rounded-lg !h-[400px] md:!h-[600px]">
-        <Image
-          src={images[selectedIndex]}
-          alt="Main project view"
-          className="max-h-full max-w-full object-contain !rounded-lg"
-        />
-      </div>
+    <div className="rounded-lg !my-6">
+  {/* Main Image */}
+  <div className="flex items-center justify-center bg-gray-100 rounded-lg h-64 md:h-96">
+    <Image
+      src={images[selectedIndex]}
+      alt="Main project view"
+      className="max-h-full max-w-full object-contain rounded-lg"
+    />
+  </div>
 
-      <div className="relative">
-        {/* Left Button */}
-        <button
-          onClick={() => scroll("left")}
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-2 shadow-lg hover:bg-gray-100"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
+  <div className="relative mt-4">
+    {/* Left Button */}
+    <button
+      onClick={() => scroll("left")}
+      className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-2 shadow hover:bg-gray-100"
+    >
+      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
 
-        {/* Thumbnails */}
+    {/* Thumbnails */}
+    <div
+      ref={scrollContainerRef}
+      className="flex gap-3 overflow-x-auto scroll-smooth !py-3 !px-2 md:px-4"
+      style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+    >
+      {images.map((img, index) => (
         <div
-          ref={scrollContainerRef}
-          className="flex gap-3 !pt-6 overflow-x-auto scrollbar-hide scroll-smooth !px-8 !pb-3"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          key={index}
+          className={`flex-shrink-0 cursor-pointer overflow-hidden rounded transition-opacity duration-200 ${
+            selectedIndex === index ? "ring-2 ring-teal-600 opacity-100" : "opacity-70"
+          }`}
+          style={{ width: "140px", aspectRatio: "16/9" }}
+          onClick={() => setSelectedIndex(index)}
         >
-          {images.map((img, index) => (
-            <div
-              key={index}
-              className={`flex-shrink-0 rounded cursor-pointer hover:opacity-80 transition-all overflow-hidden ${
-                selectedIndex === index ? "ring-2 ring-teal-600 opacity-100" : "opacity-70"
-              }`}
-              style={{ width: "160px", aspectRatio: "16/9" }}
-              onClick={() => setSelectedIndex(index)}
-            >
-              <Image src={img} alt={`Project view ${index + 1}`} className="object-cover w-full h-full" />
-            </div>
-          ))}
+          <Image src={img} alt={`Project view ${index + 1}`} className="object-cover w-full h-full" />
         </div>
-
-        {/* Right Button */}
-        <button
-          onClick={() => scroll("right")}
-          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-teal-600 text-white rounded-full p-2 shadow-lg hover:bg-teal-700"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-      </div>
+      ))}
     </div>
+
+    {/* Right Button */}
+    <button
+      onClick={() => scroll("right")}
+      className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-teal-600 text-white rounded-full p-2 shadow hover:bg-teal-700"
+    >
+      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+
   );
 };
 
@@ -152,7 +160,7 @@ const Details = () => (
     </h2>
     <div className="grid grid-cols-5">
       <div className="!border-2 !border-white !p-3 rounded-bl-xl">
-        <DetailItem icon={<FontAwesomeIcon icon={faBed} />} value="4" />
+        <DetailItem icon={<FontAwesomeIcon icon={faDoorClosed} />} value="4" />
       </div>
       <div className="!border-2 !border-white !p-3">
         <DetailItem icon={<FontAwesomeIcon icon={faShower} />} value="2" />
@@ -164,7 +172,7 @@ const Details = () => (
         <DetailItem icon={<FontAwesomeIcon icon={faCar} />} value="1" />
       </div>
       <div className="!border-2 !border-white !p-3 rounded-br-xl">
-        <DetailItem icon={<FontAwesomeIcon icon={faCalendarAlt} />} value="2007" />
+        <DetailItem icon={<FontAwesomeIcon icon={faCalendarAlt} />} value="March 2025" />
       </div>
     </div>
   </div>
@@ -183,13 +191,9 @@ const Description = () => (
     <h2 className="text-xl font-bold mb-4 text-gray-800 !p-4 !border-2 !border-white rounded-t-xl">Description</h2>
     <div className="!p-4 !border-2 !border-white rounded-b-xl">
       <p className="text-gray-700 mb-2">
-        At vero eos et accusam et justo odio dignissimos ducimus...
-      </p>
-      <p className="text-gray-700 mb-2">
-        Si sine metu degendae praesidis firmissima filum morte mutavit...
-      </p>
-      <p className="text-gray-700">
-        Omne animal, simul atque in sanguinem suum tum ipsum tempore...
+    Premium finishes, smart carpentry, and well-planned partitions create a clutter-free and visually balanced workspace. Warm lighting enhances focus while maintaining a welcoming ambience. Completed in just 45 days, the office now offers a polished, functional, and brand-aligned environment.
+   
+      
       </p>
     </div>
   </div>
@@ -197,17 +201,17 @@ const Description = () => (
 
 const Features = () => {
   const features = [
-    "Air Conditioning", "Electrical", "Plumbing", "Walls", "Windows",
-    "Paint", "Columns", "HVAC", "Tile", "Beams", "Carpeting", "Ventilation", "Floors", "Other finishes"
+    "Demolition", "Structure Stabilization", "False ceiling", "Wall paneling", "Aluminum Partion",
+    "Flooring", "Furniture Work", "Air-Conditioning", "lighting", "CCTV", "Painting", "Sign Board", "Carpentry", "System Automation"
   ];
   return (
     <div className="bg-[#f5f5dc] rounded-xl !mb-3">
-      <h2 className="text-xl font-bold mb-4 text-gray-800 !border-2 !border-white rounded-t-xl !p-4">Features</h2>
+      <h2 className="text-xl font-bold mb-4 text-gray-800 !border-2 !border-white rounded-t-xl !p-4">Works Done</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 !border-2 !border-white !p-4 rounded-b-xl">
         {features.map((f, i) => (
           <div key={i} className="flex items-center space-x-3">
             <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-            <span className="text-gray-700 pl-2">{f}</span>
+            <span className="text-gray-700 !pl-2">{f}</span>
           </div>
         ))}
       </div>
@@ -219,21 +223,27 @@ const Features = () => {
 const ContactForm = () => (
   <div className="bg-gray-100 rounded-lg !p-6 sticky top-8 shadow-md">
     <div className="flex !justify-center mb-6">
-      <div className="w-16 h-16 bg-teal-200 rounded-full flex items-center justify-center shadow-sm">
-        <span className="text-teal-800 font-bold text-lg">LOGO</span>
+      <div className="w-16 h-16 bg-teal-200 rounded-full flex items-center justify-center shadow-sm overflow-hidden !p-1">
+        <Image
+          src={logo}
+          alt="Logo"
+          className="object-contain"
+        />
       </div>
     </div>
-    <h3 className="text-lg font-semibold text-gray-800 text-center !mb-6">Connect with us</h3>
-    <button className="w-full !bg-teal-600 !text-white !py-3 !rounded-xl shadow-md hover:bg-teal-700 mt-3 transition duration-300 font-medium">
-      Contact Us →
-    </button>
+    <h3 className="text-lg font-semibold text-gray-800 text-center !mb-3">Connect with us</h3>
+      <Link href="/contact">
+      <button className="w-full !bg-teal-600 !text-white !py-3 !rounded-xl shadow-md hover:bg-teal-700 transition duration-300 font-medium">
+        Contact Us →
+      </button>
+    </Link>
   </div>
 );
 
 // ========== Main Page ==========
 const ProjectPage = () => {
   return (
-    <div className="min-h-screen bg-white !px-4 !py-8">
+    <div className="min-h-screen bg-white !px-4 !py-8 md:!px-8">
       <VillaCard />
       <div className="flex flex-col lg:flex-row gap-8 mt-8">
         <div className="flex-1 !px-2 sm:!px-8 !space-y-8">

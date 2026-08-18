@@ -1,15 +1,17 @@
 "use client";
+
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SecondImage from "../assets/SecondIImg.jpg";
+
+import aboutImg from "../assets/aboutus2.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// ✅ Mobile Section
-const MobileSecondCard = () => {
-  const sectionRef = useRef(null);
+// ---------------- MOBILE ----------------
+const MobileAboutSection = () => {
+  const sectionRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -20,7 +22,7 @@ const MobileSecondCard = () => {
         opacity: 0,
         duration: 0.8,
         ease: "power2.out",
-        stagger: 0.25,
+        stagger: 0.2,
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 80%",
@@ -32,59 +34,70 @@ const MobileSecondCard = () => {
   }, []);
 
   return (
-    <div ref={sectionRef} className="w-full flex flex-col space-y-6 m-3 mb-3 md:hidden">
-      {/* Image Background */}
-      <div className="relative w-full h-[80vh] rounded-none overflow-hidden">
-        <Image
-          src={SecondImage}
-          alt="Background Mobile"
-          fill
-          priority
-          className="object-cover object-center z-0"
-          sizes="100vw"
-        />
+    <div ref={sectionRef} className="w-full bg-gray-100 py-12 px-4 md:hidden">
+      <div className="max-w-xl mx-auto">
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/70 z-10"></div>
-
-        {/* Text Section */}
-        <div className="relative z-20 text-left text-white max-w-xl !px-4 pt-16">
-          <h2 className="fade-up text-center !text-[#f5f5dc] !text-xl tracking-widest font-semibold !mb-2 !mt-4">
-            ABOUT US
-          </h2>
-
-          <h1 className="fade-up !text-[22px] !font-medium font-inter text-white/80 !mb-4">
-            <span className="text-teal-600">Elevating Spaces</span> — Luxury Architecture, Construction, and Interior Design Expertise
-          </h1>
-
-          <ul className="list-disc list-inside space-y-3 text-base text-white/80 leading-relaxed">
-            <li className="fade-up">
-              With over 4.5 years of proven expertise, we craft exceptional architectural designs that reflect modern elegance and functionality.
-            </li>
-            <li className="fade-up">
-              Our construction services ensure seamless execution, backed by a strong focus on quality and precision.
-            </li>
-            <li className="fade-up">
-              We design sophisticated interiors that align with our clients’ unique tastes and lifestyles.
-            </li>
-            <li className="fade-up">
-              Every project we deliver is a blend of creativity, detail, and style tailored to perfection.
-            </li>
-          </ul>
+        {/* IMAGE */}
+        <div className="fade-up w-full mb-8 flex justify-center">
+          <Image
+            src={aboutImg}
+            alt="About Us"
+            width={800}
+            height={600}
+            className="w-full h-auto rounded-lg"
+            priority
+          />
         </div>
 
-        {/* Bottom Text */}
-        <h1 className="fade-up absolute -bottom-6 !text-[65px] !font-black text-[#f5f5dc]/30 text-center z-20 w-full !mb-5">
-          4+ YEARS
-        </h1>
+        {/* CONTENT */}
+        <div className="space-y-6">
+
+          <h2 className="fade-up text-teal-600 text-xl tracking-widest font-semibold uppercase text-center">
+            About Us
+          </h2>
+
+          <h1 className="fade-up text-2xl font-semibold text-gray-900">
+            Elevating Spaces with Expert Design
+          </h1>
+
+          <p className="fade-up text-gray-700 mb-4 text-lg">
+            With over 4.5 years of proven expertise, we craft exceptional architectural designs...
+          </p>
+
+          <ul className="space-y-3 text-gray-700 leading-snug">
+
+            <li className="fade-up flex items-start text-sm">
+              <span className="text-teal-600 mr-2">✓</span>
+              <span>
+                Smooth construction execution with precise planning and reliable structural performance.
+              </span>
+            </li>
+
+            <li className="fade-up flex items-start text-sm">
+              <span className="text-teal-600 mr-2">✓</span>
+              <span>
+                Refined interior designs that blend style and function to elevate spaces.
+              </span>
+            </li>
+
+            <li className="fade-up flex items-start text-sm">
+              <span className="text-teal-600 mr-2">✓</span>
+              <span>
+                Creative and technical expertise delivering modern results shaped to your vision.
+              </span>
+            </li>
+
+          </ul>
+
+        </div>
       </div>
     </div>
   );
 };
 
-// ✅ Desktop Section
-const DesktopSecondCard = () => {
-  const sectionRef = useRef(null);
+// ---------------- DESKTOP ----------------
+const DesktopAboutSection = () => {
+  const sectionRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -95,7 +108,7 @@ const DesktopSecondCard = () => {
         opacity: 0,
         duration: 0.9,
         ease: "power3.out",
-        stagger: 0.25,
+        stagger: 0.2,
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 80%",
@@ -107,64 +120,87 @@ const DesktopSecondCard = () => {
   }, []);
 
   return (
-    <div ref={sectionRef} className="hidden md:flex flex-col m-3 mb-3">
-      <div className="relative w-full h-[100vh] xl:h-[100vh] 2xl:h-[70vh] overflow-hidden rounded-none">
-        <Image
-          src={SecondImage}
-          alt="Background Desktop"
-          fill
-          priority
-          className="object-cover object-center z-0"
-          sizes="100vw"
-        />
+    <div ref={sectionRef} className="hidden md:block w-full bg-gray-100 py-20 px-8">
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/70 z-10"></div>
+      <div className="max-w-[1600px] mx-auto">
 
-        {/* Main Content */}
-        <div className="absolute inset-0 z-20 flex items-center justify-center">
-          <div className="text-left text-white max-w-screen-2xl !px-10">
-            <h2 className="fade-up-desktop !text-[#f5f5dc] text-center !text-5xl tracking-widest font-medium !mb-6">
-              ABOUT US
-            </h2>
+        <h2 className="fade-up-desktop text-teal-600 text-5xl tracking-widest font-semibold uppercase text-center mb-10">
+          About Us
+        </h2>
 
-            <h1 className="fade-up-desktop !text-[50px] !font-inter text-white/80 !mb-10 !pr-30">
-              <span className="text-teal-600">Elevating Spaces</span>: Luxury Architecture, Construction <br />
-              And Interior Design Expertise
+        <div className="grid grid-cols-2 gap-16 items-center">
+
+          {/* IMAGE */}
+          <div className="fade-up-desktop flex justify-center">
+            <Image
+              src={aboutImg}
+              alt="About Us"
+              width={900}
+              height={700}
+              className="rounded-lg max-w-full h-auto items-end"
+              priority
+            />
+          </div>
+
+          {/* CONTENT */}
+          <div className="space-y-6">
+
+            <h1 className="fade-up-desktop text-5xl font-semibold text-gray-900 leading-tight">
+              Elevating Spaces with Expert Design
             </h1>
 
-            <ul className="list-disc list-inside !space-y-6 text-lg md:text-2xl text-white/80 !mb-20 leading-relaxed">
-              <li className="fade-up-desktop">
-                With over 4.5 years of proven expertise, we craft exceptional architectural designs that reflect modern elegance and functionality.
-              </li>
-              <li className="fade-up-desktop">
-                Our construction services ensure seamless execution, backed by a strong focus on quality and precision.
-              </li>
-              <li className="fade-up-desktop">
-                We design sophisticated interiors that align with our clients’ unique tastes and lifestyles.
-              </li>
-              <li className="fade-up-desktop">
-                Every project we deliver is a blend of creativity, detail, and style tailored to perfection.
-              </li>
-            </ul>
-          </div>
-        </div>
+            <p className="fade-up-desktop text-3xl text-gray-500">
+              With over 5 years of proven expertise, we craft exceptional architectural designs
+            </p>
 
-        {/* Bottom Title */}
-        <h1 className="fade-up-desktop absolute bottom-6 w-full text-center !text-[80px] !font-black text-[#f5f5dc]/30 z-30">
-          4+ YEARS ON THE FIELD
-        </h1>
+            <ul className="space-y-5 text-xl text-gray-700">
+
+              <li className="fade-up-desktop flex items-start">
+                <span className="text-teal-600 text-2xl mr-4">✓</span>
+                <span>
+                  Our construction services ensure smooth project execution with precise
+                  planning and reliable structural performance.
+                </span>
+              </li>
+
+              <li className="fade-up-desktop flex items-start">
+                <span className="text-teal-600 text-2xl mr-4">✓</span>
+                <span>
+                  We create refined interior designs that balance style and functionality,
+                  transforming spaces into inspiring environments.
+                </span>
+              </li>
+
+              <li className="fade-up-desktop flex items-start">
+                <span className="text-teal-600 text-2xl mr-4">✓</span>
+                <span>
+                  Every project combines creativity with technical expertise, ensuring
+                  modern outcomes tailored to your unique vision.
+                </span>
+              </li>
+
+            </ul>
+
+            <p className="fade-up-desktop text-gray-300 font-bold text-5xl pt-4">
+              5+ Years of Excellence in the Field
+            </p>
+
+          </div>
+
+        </div>
       </div>
     </div>
   );
 };
 
-// ✅ Combined Component
-const SecondCard = () => (
-  <>
-    <MobileSecondCard />
-    <DesktopSecondCard />
-  </>
-);
+// ---------------- MAIN ----------------
+const SimpleAboutSection = () => {
+  return (
+    <>
+      <MobileAboutSection />
+      <DesktopAboutSection />
+    </>
+  );
+};
 
-export default SecondCard;
+export default SimpleAboutSection;

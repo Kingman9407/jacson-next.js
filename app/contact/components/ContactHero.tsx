@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 
 // Desktop Version
 const ContactHeroDesktop: React.FC = () => {
@@ -7,7 +7,6 @@ const ContactHeroDesktop: React.FC = () => {
     <section className="!m-15 min-h-screen bg-white flex items-center justify-center px-4 relative">
       <div className="max-w-7xl w-full relative">
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden relative">
-          {/* Grid with 70:30 split */}
           <div className="grid grid-cols-1 lg:grid-cols-[80%_20%] min-h-[600px] relative">
             
             {/* Left side - Contact Form */}
@@ -17,11 +16,23 @@ const ContactHeroDesktop: React.FC = () => {
                   GET IN <span className="text-teal-600">TOUCH</span>
                 </h2>
                 <p className="text-gray-600 !mb-8 leading-relaxed">
-                  Quisque suscipit ipsum sed, eu venenatis leo ornare eget. Ut
-                  porta facilisis elementum.
+          For any enquiries, our team is always available to assist and provide the information you need.
                 </p>
 
-                <form className="!space-y-4">
+                {/* ✅ FormSubmit Integration */}
+                <form
+                  action="https://formsubmit.co/jasc.pondicherry@gmail.com"
+                  method="POST"
+                  className="!space-y-4"
+                >
+                  {/* Hidden Inputs */}
+                  <input type="hidden" name="_captcha" value="false" />
+                  <input
+                    type="hidden"
+                    name="_next"
+                    value="https://jasc-pondicherry.com/thank-you"
+                  />
+
                   <div>
                     <label
                       htmlFor="name"
@@ -32,6 +43,8 @@ const ContactHeroDesktop: React.FC = () => {
                     <input
                       type="text"
                       id="name"
+                      name="name"
+                      required
                       placeholder="Your name"
                       className="w-full !px-4 !py-3 !border !border-gray-300 !rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-200"
                     />
@@ -47,6 +60,7 @@ const ContactHeroDesktop: React.FC = () => {
                     <input
                       type="email"
                       id="email"
+                      name="email"
                       placeholder="your.email@example.com"
                       className="w-full !px-4 !py-3 !border !border-gray-300 !rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-200"
                     />
@@ -62,33 +76,36 @@ const ContactHeroDesktop: React.FC = () => {
                     <input
                       type="tel"
                       id="phone"
-                      placeholder="+1 (555) 123-4567"
+                      name="phone"
+                      required
+                      placeholder="+91 98765 43210"
                       className="w-full !px-4 !py-3 !border !border-gray-300 !rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-200"
                     />
                   </div>
 
                   <div>
                     <label
-                      htmlFor="source"
+                      htmlFor="service"
                       className="block text-sm font-medium text-gray-700 !mb-2"
                     >
                       What service you need?
                     </label>
                     <select
-                      id="source"
+                      id="service"
+                      name="service"
                       className="w-full !px-4 !py-3 !border !border-gray-300 !rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-200 bg-white"
                     >
                       <option value="">Select an option</option>
-                      <option value="search">Interior</option>
-                      <option value="social">Exterior</option>
-                      <option value="referral">Construction</option>
-                      <option value="advertisement">3D graph</option>
-                      <option value="other">Other</option>
+                      <option value="Interior">Interior</option>
+                      <option value="Exterior">Exterior</option>
+                      <option value="Construction">Construction</option>
+                      <option value="3D Graph">3D graph</option>
+                      <option value="Other">Other</option>
                     </select>
                   </div>
 
                   <button
-                    type="button"
+                    type="submit"
                     className="w-full !bg-teal-600 hover:bg-teal-700 !text-white font-semibold !py-4 px-6 !rounded-lg transition-all duration-200 flex items-center justify-center gap-2 group"
                   >
                     Submit
@@ -110,10 +127,10 @@ const ContactHeroDesktop: React.FC = () => {
               </div>
             </div>
 
-            {/* Right column blank space (still exists) */}
+            {/* Right column blank space */}
             <div className="relative z-10 bg-black hidden lg:block"></div>
 
-            {/* Map overlay - floats on top, equal margin */}
+            {/* Map overlay */}
             <div className="absolute top-8 bottom-8 right-8 !z-20 flex items-center justify-center pointer-events-none">
               <div className="w-[400px] h-full shadow-2xl rounded-2xl overflow-hidden pointer-events-auto">
                 <iframe
@@ -138,8 +155,6 @@ const ContactHeroMobile: React.FC = () => {
     <section className="min-h-screen bg-white flex items-center justify-center px-4 py-8">
       <div className="w-full max-w-lg">
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden !p-4">
-          
-          {/* Contact Form */}
           <div className="mb-6">
             <h2 className="!text-3xl font-bold text-gray-900 !mt-20">
               GET IN <span className="text-teal-600">TOUCH</span>
@@ -149,7 +164,19 @@ const ContactHeroMobile: React.FC = () => {
               porta facilisis elementum.
             </p>
 
-            <form className="!space-y-4">
+            {/* ✅ FormSubmit Integration */}
+            <form
+              action="https://formsubmit.co/jasc.pondicherry@gmail.com"
+              method="POST"
+              className="!space-y-4"
+            >
+              <input type="hidden" name="_captcha" value="false" />
+              <input
+                type="hidden"
+                name="_next"
+                value="https://jasc-pondicherry.com/thank-you"
+              />
+
               <div>
                 <label
                   htmlFor="name-mobile"
@@ -160,6 +187,8 @@ const ContactHeroMobile: React.FC = () => {
                 <input
                   type="text"
                   id="name-mobile"
+                  name="name"
+                  required
                   placeholder="Your name"
                   className="w-full !px-4 !py-3 !border !border-gray-300 !rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-200"
                 />
@@ -175,6 +204,7 @@ const ContactHeroMobile: React.FC = () => {
                 <input
                   type="email"
                   id="email-mobile"
+                  name="email"
                   placeholder="your.email@example.com"
                   className="w-full !px-4 !py-3 !border !border-gray-300 !rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-200"
                 />
@@ -190,33 +220,36 @@ const ContactHeroMobile: React.FC = () => {
                 <input
                   type="tel"
                   id="phone-mobile"
-                  placeholder="+1 (555) 123-4567"
-                className="w-full !px-4 !py-3 !border !border-gray-300 !rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-200"
+                  name="phone"
+                  required
+                  placeholder="+91 98765 43210"
+                  className="w-full !px-4 !py-3 !border !border-gray-300 !rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-200"
                 />
               </div>
 
               <div>
                 <label
-                  htmlFor="source-mobile"
+                  htmlFor="service-mobile"
                   className="block text-sm font-medium text-gray-700 mb-2"
                 >
                   What service you need?
                 </label>
                 <select
-                  id="source-mobile"
+                  id="service-mobile"
+                  name="service"
                   className="w-full !px-4 !py-3 !border !border-gray-300 !rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-200 bg-white"
                 >
                   <option value="">Select an option</option>
-                  <option value="search">Interior</option>
-                  <option value="social">Exterior</option>
-                  <option value="referral">Construction</option>
-                  <option value="advertisement">3D graph</option>
-                  <option value="other">Other</option>
+                  <option value="Interior">Interior</option>
+                  <option value="Exterior">Exterior</option>
+                  <option value="Construction">Construction</option>
+                  <option value="3D Graph">3D graph</option>
+                  <option value="Other">Other</option>
                 </select>
               </div>
 
               <button
-                type="button"
+                type="submit"
                 className="w-full !bg-teal-600 hover:bg-teal-700 !text-white font-semibold !py-4 !px-6 !rounded-lg transition-all duration-200 flex items-center justify-center gap-2 group"
               >
                 Submit
@@ -253,19 +286,15 @@ const ContactHeroMobile: React.FC = () => {
   );
 };
 
-// Main Component with conditional rendering
+// Main Component
 const ContactHero: React.FC = () => {
   const [isMobile, setIsMobile] = React.useState(false);
 
   React.useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 1024);
-    };
-    
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
     checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   return isMobile ? <ContactHeroMobile /> : <ContactHeroDesktop />;

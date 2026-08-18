@@ -4,137 +4,51 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 // Import images
-import card1 from '../assets/card1.jpg';
-import card2 from '../assets/card2.svg';
-import card3 from '../assets/card3.svg';
-import card4 from '../assets/card4.svg';
-import card5 from '../assets/card5.svg';
-import card6 from '../assets/card6.svg';
+import card1 from '../assets/interior/interior1/Interior1.jpg';
+import card2 from '../assets/interior/interior2/interior2.png';
+import card3 from '../assets/interior/interior3/pc3.jpg';
+import card4 from '../assets/interior/interior4/pd2.jpg';
+
 
 const ProjectGrid = () => {
   const cardData = [
     { 
       id: 1, 
-      title: "Smart Money Solutions", 
+      title: "SMART MONEY SOLUTIONS", 
       content: "The interior features a sleek, functional workspace built for efficiency.", 
       image: card1,
-      details: {
-        title: "OCEANFRONT VILLA",
-        subtitle: "Our modern business space designs reflect professionalism and creativity",
-        rating: 4.83,
-        totalRatings: 4.83,
-        tags: ["Luxury Home", "Coastal Retreat", "Modern Design"],
-        location: "Pondicherry",
-        scope: "Architectural Design",
-        area: "14650 Sq Ft",
-        status: "Completed",
-        timeline: "4 Month",
-        clientName: "Ashok"
-      }
+  
     },
     { 
       id: 2, 
-      title: "Modern Penthouse", 
-      content: "Urban luxury with breathtaking city views", 
+      title: "BALACHANDER RESIDENCE", 
+      content: "A modern residence crafted with a blend of functionality, elegance, and thoughtful detail.", 
       image: card2,
-      details: {
-        title: "MODERN PENTHOUSE",
-        subtitle: "Urban luxury with breathtaking city views",
-        rating: 4.67,
-        totalRatings: 4.67,
-        tags: ["Luxury Home", "Urban Living", "Penthouse"],
-        location: "Chennai",
-        scope: "Interior Design",
-        area: "8500 Sq Ft",
-        status: "In Progress",
-        timeline: "6 Month",
-        clientName: "Priya"
-      }
+      
     },
     { 
       id: 3, 
-      title: "Garden Estate", 
-      content: "Harmonious blend of nature and architecture", 
+      title: "ASWINI MURGA RESTAURANT", 
+      content: "A modern restaurant interior with clean lines, warm lighting, and functional planning.", 
       image: card3,
-      details: {
-        title: "GARDEN ESTATE",
-        subtitle: "Harmonious blend of nature and architecture",
-        rating: 4.92,
-        totalRatings: 4.92,
-        tags: ["Estate", "Garden Design", "Sustainable"],
-        location: "Bangalore",
-        scope: "Landscape & Architecture",
-        area: "25000 Sq Ft",
-        status: "Completed",
-        timeline: "8 Month",
-        clientName: "Rajesh"
-      }
+   
     },
     { 
       id: 4, 
-      title: "Contemporary Loft", 
-      content: "Industrial meets modern sophistication", 
+      title: "TONIQUE FITNESS STUDIO", 
+      content: "A modern gym interior featuring bold finishes, neon lighting, and a clean, functional layout.", 
       image: card4,
-      details: {
-        title: "CONTEMPORARY LOFT",
-        subtitle: "Industrial meets modern sophistication",
-        rating: 4.75,
-        totalRatings: 4.75,
-        tags: ["Loft", "Industrial", "Contemporary"],
-        location: "Mumbai",
-        scope: "Interior Design",
-        area: "5200 Sq Ft",
-        status: "Planning",
-        timeline: "3 Month",
-        clientName: "Kavitha"
-      }
+     
     },
-    { 
-      id: 5, 
-      title: "Beachside Resort", 
-      content: "Tropical paradise with modern amenities", 
-      image: card5,
-      details: {
-        title: "BEACHSIDE RESORT",
-        subtitle: "Tropical paradise with modern amenities",
-        rating: 4.89,
-        totalRatings: 4.89,
-        tags: ["Resort", "Hospitality", "Tropical"],
-        location: "Kerala",
-        scope: "Master Planning",
-        area: "45000 Sq Ft",
-        status: "Under Construction",
-        timeline: "12 Month",
-        clientName: "Resort Group"
-      }
-    },
-    { 
-      id: 6, 
-      title: "Heritage Restoration", 
-      content: "Preserving history with modern functionality", 
-      image: card6,
-      details: {
-        title: "HERITAGE RESTORATION",
-        subtitle: "Preserving history with modern functionality",
-        rating: 4.95,
-        totalRatings: 4.95,
-        tags: ["Heritage", "Restoration", "Conservation"],
-        location: "Jaipur",
-        scope: "Restoration & Design",
-        area: "18500 Sq Ft",
-        status: "Completed",
-        timeline: "10 Month",
-        clientName: "Heritage Trust"
-      }
-    },
+
   ];
 
   return (
   <div className="min-h-screen bg-gray-100 p-8 flex justify-center">
   <div className="w-full max-w-[1800px]">
-    <h1 className="!text-3xl md:!text-6xl !font-light text-center !mb-8 !mt-8 text-teal-600">
-      OUR PROJECTS
-    </h1>
+    <div className="w-full h-[4px] !mx-5 !my-6 bg-gradient-to-r from-transparent via-teal-600 to-transparent rounded-full"></div>
+
+    
     
   <h2 className="!text-4xl md:!text-5xl !font-light text-center md:!text-start !mb-8 !uppercase !mx-5 md:!mx-20 !mt-8 text-teal-600">
       Interior 

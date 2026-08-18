@@ -1,381 +1,235 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
+import React, { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 
-// Import course images
-import craftImg from '../assets/portfolio1.svg';
-import cssAnimationImg from '../assets/portfolio1.svg';
-import svgFiltersImg from '../assets/portfolio1.svg';
-import scrollAnimationImg from '../assets/portfolio1.svg';
-import type { StaticImageData } from 'next/image';
+import craftImg from "../projects/assets/interior/interior4/pd2.jpg";
+import cssAnimationImg from "../projects/assets/interior/interior3/pc3.jpg";
+import svgFiltersImg from "../projects/assets/exterior/exterior5/pe1.jpg";
+import scrollAnimationImg from "../projects/assets/interior/interior1/pa1.jpg";
 
-interface CourseItem {
-  id: string;
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-  image: StaticImageData; // Next.js StaticImageData type
-}
+const courses = [
+  {
+    id: "craft",
+    title: "Neon Gym",
+    description:
+      "A modern fitness studio designed to elevate strength, endurance, and overall wellbeing with an inspiring training environment.",
+    imageUrl: craftImg.src,
+    link: "../projects/4",
+  },
 
-const AnimatedHoverDisclosures = () => {
-  const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [articleWidth, setArticleWidth] = useState<number>(0);
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
-  const [isMobile, setIsMobile] = useState<boolean>(false);
-  const listRef = useRef<HTMLUListElement>(null);
-  const itemsRef = useRef<(HTMLLIElement | null)[]>([]);
-  const stickyRef = useRef<HTMLDivElement>(null);
+  {
+    id: "css-animation",
+    title: "Luxury Restaurant",
+    description:
+      "Experience premium comfort with refined spaces designed to provide relaxation, elegance, and unforgettable hospitality.",
+    imageUrl: cssAnimationImg.src,
+    link: "../projects/3",
+  },
+  {
+    id: "svg-filters",
+    title: "Modern Villa",
+    description:
+      "A serene and beautifully crafted villa space that blends architectural style with open, airy living for ultimate comfort.",
+    imageUrl: svgFiltersImg.src,
+    link: "../projects/5",
+  },
+  {
+    id: "scroll-animation",
+    title: "Office",
+    description:
+      "A functional and creative workspace concept designed to enhance productivity, collaboration, and modern business needs.",
+    imageUrl: scrollAnimationImg.src,
+    link: "../projects/1",
+  },
+];
 
-  const courses: CourseItem[] = [
-    {
-      id: 'craft',
-      title: 'The Craft',
-      description:
-        'Gain the confidence to build anything you envision, transforming motion, interaction, and design principles into second nature.',
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-[18px] fill-none stroke-current stroke-2">
-          <path d="M6 3h12l4 6-10 13L2 9Z" />
-          <path d="M11 3 8 9l4 13 4-13-3-6" />
-          <path d="M2 9h20" />
-        </svg>
-      ),
-      image: craftImg,
-    },
-    {
-      id: 'css-animation',
-      title: 'CSS Animation',
-      description:
-        'Master CSS animations from your very first set of @keyframes right through to things no one else ever teaches you.',
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-[18px] fill-none stroke-current stroke-2">
-          <rect width="18" height="18" x="3" y="3" rx="2" />
-          <path d="M7 3v18" />
-          <path d="M3 7.5h4" />
-          <path d="M3 12h18" />
-          <path d="M3 16.5h4" />
-          <path d="M17 3v18" />
-          <path d="M17 7.5h4" />
-          <path d="M17 16.5h4" />
-        </svg>
-      ),
-      image: cssAnimationImg,
-    },
-    {
-      id: 'svg-filters',
-      title: 'SVG Filters',
-      description:
-        'Shaders on a budget. Learn how to use noise to your advantage whilst making flames and stickers.',
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-[18px] fill-none stroke-current stroke-2">
-          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-        </svg>
-      ),
-      image: svgFiltersImg,
-    },
-    {
-      id: 'scroll-animation',
-      title: 'Scroll Animation',
-      description:
-        'Take your users on a journey with the joy of tasteful scroll animation. You might not even need JavaScript.',
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-[18px] fill-none stroke-current stroke-2">
-          <path d="M19 17V5a2 2 0 0 0-2-2H4" />
-          <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />
-        </svg>
-      ),
-      image: scrollAnimationImg,
-    },
-  ];
+const AnimatedCard = ({ course, index, router }: any) => {
+  const cardRef = useRef(null);
+  const [visible, setVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
-  // Detect mobile screen size
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    const el = cardRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
-
-  const handleItemInteraction = (index: number) => {
-    if (index >= 0 && index < courses.length) {
-      setActiveIndex(index);
-    }
-  };
-
-  const updateArticleWidth = () => {
-    if (itemsRef.current.length > 0) {
-      const maxWidth = Math.max(...itemsRef.current.map((item) => item?.offsetWidth || 0));
-      setArticleWidth(maxWidth);
-    }
-  };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!stickyRef.current) return;
-      const stickyElement = stickyRef.current.parentElement;
-      if (!stickyElement) return;
-      const rect = stickyElement.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const progress = Math.max(0, Math.min(1, -rect.top / (rect.height - windowHeight)));
-      setScrollProgress(progress);
-      const cardIndex = Math.floor(progress * courses.length);
-      const clampedIndex = Math.min(cardIndex, courses.length - 1);
-      if (clampedIndex !== activeIndex) {
-        setActiveIndex(clampedIndex);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [activeIndex, courses.length]);
-
-  useEffect(() => {
-    updateArticleWidth();
-    const handleResize = () => updateArticleWidth();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  useEffect(() => {
-    if (activeIndex < 0 || activeIndex >= courses.length) {
-      setActiveIndex(0);
-    }
-  }, [activeIndex, courses.length]);
-
-  const getGridCols = () => {
-    return courses.map((_, i) => (i === activeIndex ? '10fr' : '1fr')).join(' ');
-  };
-
-  const getGridRows = () => {
-    return courses.map((_, i) => (i === activeIndex ? '3fr' : '1fr')).join(' ');
-  };
 
   return (
-    <>
-      <div className="relative h-[500vh]">
-        <div
-          ref={stickyRef}
-          className="bg-gradient-to-br from-[#FAFAF5] from-70% to-[#DBFFFA] sticky top-0 z-50 transition-all duration-500 ease-out"
-          style={{ minHeight: '100vh' }}
+    <div
+      ref={cardRef}
+      onClick={() => course.link && router.push(course.link)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="group relative overflow-hidden rounded-2xl cursor-pointer"
+      style={{
+        height: "clamp(220px, 28vw, 360px)",
+        opacity: visible ? 1 : 0,
+        transform: visible
+          ? "translateY(0px) scale(1)"
+          : "translateY(52px) scale(0.96)",
+        transition: `opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${index * 150}ms,
+                     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${index * 150}ms`,
+        boxShadow: hovered
+          ? "0 24px 48px rgba(0,0,0,0.22)"
+          : "0 4px 20px rgba(0,0,0,0.10)",
+      }}
+    >
+      <img
+        src={course.imageUrl}
+        alt={course.title}
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{
+          transform: hovered ? "scale(1.06)" : "scale(1)",
+          transition: "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)",
+        }}
+      />
+
+      <div
+        className="absolute inset-0"
+        style={{
+          background: hovered
+            ? "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.08) 100%)"
+            : "linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0) 100%)",
+          transition: "background 0.4s ease",
+        }}
+      />
+
+      <div className="absolute bottom-0 left-0 right-0 !p-7 flex flex-col gap-2">
+        <h3
+          className="text-white font-semibold uppercase tracking-widest leading-tight"
+          style={{
+            fontSize: "clamp(13px, 1.1vw, 17px)",
+            textShadow: "0 1px 6px rgba(0,0,0,0.5)",
+            transform: hovered ? "translateY(-4px)" : "translateY(0)",
+            transition: "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
         >
-          <div className="min-h-screen flex flex-col items-center justify-center gap-4 py-8 font-inter">
-            {/* Header */}
-            <div className="text-center mb-16 max-w-4xl px-8">
-              <h1
-                className="text-4xl md:text-6xl font-bold !mb-4"
-                style={{ fontSize: 'clamp(22px, 4.25vw, 68px)' }}
-              >
-                Explore Our Works
-              </h1>
-              <p className="max-w-5xl leading-6 opacity-80 text-balance !mb-5">
-               Step into our gallery and discover the dedication, creativity, and attention to detail that define every structure we build.
-              </p>
-            </div>
+          {course.title}
+        </h3>
 
-            {/* Desktop Version */}
-            {!isMobile && (
-              <ul
-                ref={listRef}
-                className="list-none p-0 m-0 flex gap-2 w-full max-w-5xl px-8"
-                style={{
-                  height: 'clamp(300px, 70vh, 474px)',
-                  gridTemplateColumns: getGridCols(),
-                  display: 'grid',
-                  transition: 'grid-template-columns 0.6s cubic-bezier(0, 0, 0.2, 1)',
-                }}
-                onMouseMove={(e) => {
-                  const li = (e.target as HTMLElement).closest('li');
-                  if (li) {
-                    const index = Array.from(listRef.current?.children || []).indexOf(li);
-                    if (index !== -1 && index !== activeIndex) {
-                      handleItemInteraction(index);
-                    }
-                  }
-                }}
-                onClick={(e) => {
-                  const li = (e.target as HTMLElement).closest('li');
-                  if (li) {
-                    const index = Array.from(listRef.current?.children || []).indexOf(li);
-                    if (index !== -1) handleItemInteraction(index);
-                  }
-                }}
-                onFocus={(e) => {
-                  const li = (e.target as HTMLElement).closest('li');
-                  if (li) {
-                    const index = Array.from(listRef.current?.children || []).indexOf(li);
-                    if (index !== -1) handleItemInteraction(index);
-                  }
-                }}
-              >
-                {courses.map((course, index) => (
-                  <li
-                    key={course.id}
-                    ref={(el) => {
-                      itemsRef.current[index] = el;
-                    }}
-                    className="relative overflow-hidden rounded-lg !border !border-teal-600 bg-white cursor-pointer font-inter"
-                    style={{ minWidth: 'clamp(2rem, 8cqi, 120px)' }}
-                  >
-                    <article
-                      className="absolute inset-0 flex flex-col justify-end gap-4 p-4 overflow-hidden font-inter"
-                      style={{ width: articleWidth || 'auto' }}
-                    >
-                      {/* Background Image */}
-                      <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden">
-                        <Image
-                          src={course.image}
-                          alt={`${course.title} course`}
-                          fill
-                          className={`
-                            object-cover transition-all duration-700 ease-out
-                            ${
-                              index === activeIndex
-                                ? 'grayscale-0 brightness-100 scale-100'
-                                : 'grayscale brightness-150 scale-110'
-                            }
-                          `}
-                          style={{
-                            mask: 'radial-gradient(100% 100% at 100% 0, #fef3c7, transparent)',
-                            WebkitMask: 'radial-gradient(100% 100% at 100% 0, #fef3c7, transparent)',
-                            transitionDelay: index === activeIndex ? '150ms' : '0ms',
-                          }}
-                        />
-                      </div>
+        <p
+          className="text-white/85 leading-relaxed overflow-hidden"
+          style={{
+            fontSize: "clamp(12px, 0.9vw, 14px)",
+            maxHeight: hovered ? "100px" : "0px",
+            opacity: hovered ? 1 : 0,
+            transform: hovered ? "translateY(0)" : "translateY(10px)",
+            transition:
+              "max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease 0.05s, transform 0.4s ease",
+            textShadow: "0 1px 4px rgba(0,0,0,0.4)",
+          }}
+        >
+          {course.description}
+        </p>
 
-                      {/* Rotated Title */}
-                      <h3
-                        className={`
-                          absolute top-4 left-4 origin-left text-sm font-light uppercase font-inter
-                          whitespace-nowrap transition-opacity duration-700 ease-out
-                          ${index === activeIndex ? 'opacity-100' : 'opacity-60'}
-                        `}
-                        style={{
-                          transform: 'rotate(90deg)',
-                          transformOrigin: '0 50%',
-                        }}
-                      >
-                        {course.title}
-                      </h3>
-
-                      {/* Description */}
-                      <div
-                        className={`
-                          h-32 bg-teal-600 rounded-tr-xl flex items-center justify-center
-                          transition-all duration-700 ease-out 
-                          ${index === activeIndex ? 'opacity-100' : 'opacity-0'}
-                        `}
-                        style={{
-                          transitionDelay: index === activeIndex ? '150ms' : '0ms',
-                        }}
-                      >
-                        <p
-                          className={`
-                            text-xs leading-5 text-balance font-inter !text-white !px-4 font-wight
-                          `}
-                        >
-                          {course.description}
-                        </p>
-                      </div>
-                    </article>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {/* Mobile Version - Vertical Stack */}
-            {isMobile && (
-              <div className="w-full max-w-md px-4">
-                <ul
-                  className="list-none !p-4 m-0 gap-3 w-full"
-                  style={{
-                    display: 'grid',
-                    gridTemplateRows: getGridRows(),
-                    height: 'clamp(400px, 80vh, 600px)',
-                    transition: 'grid-template-rows 0.6s cubic-bezier(0, 0, 0.2, 1)',
-                  }}
-                >
-                  {courses.map((course, index) => (
-                    <li
-                      key={course.id}
-                      className="relative overflow-hidden rounded-lg !border !border-teal-600 bg-white cursor-pointer"
-                      style={{ 
-                        minHeight: '60px',
-                        transition: 'all 0.6s cubic-bezier(0, 0, 0.2, 1)'
-                      }}
-                      onClick={() => handleItemInteraction(index)}
-                    >
-                      <article className="relative w-full h-full flex flex-col justify-end p-4 overflow-hidden">
-                        {/* Background Image */}
-                        <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden">
-                          <Image
-                            src={course.image}
-                            alt={`${course.title} course`}
-                            fill
-                            className={`
-                              object-cover transition-all duration-700 ease-out
-                              ${
-                                index === activeIndex
-                                  ? 'grayscale-0 brightness-100 scale-100'
-                                  : 'grayscale brightness-150 scale-110'
-                              }
-                            `}
-                            style={{
-                              mask: 'radial-gradient(100% 100% at 50% 0, #fef3c7, transparent)',
-                              WebkitMask: 'radial-gradient(100% 100% at 50% 0, #fef3c7, transparent)',
-                              transitionDelay: index === activeIndex ? '150ms' : '0ms',
-                            }}
-                          />
-                        </div>
-
-                        {/* Title - horizontal for mobile */}
-                        <h3
-                          className={`
-                            absolute top-4 left-4 text-sm font-light uppercase
-                            transition-opacity duration-700 ease-out
-                            ${index === activeIndex ? 'opacity-100' : 'opacity-80'}
-                          `}
-                        >
-                          {course.title}
-                        </h3>
-
-                        {/* Description */}
-                        <div
-                          className={`
-                            bg-teal-600 rounded-tr-xl rounded-tl-xl flex items-center justify-center
-                            transition-all duration-700 ease-out relative z-10
-                            ${
-                              index === activeIndex 
-                                ? 'opacity-100 h-24 p-4' 
-                                : 'opacity-0 h-0 p-0'
-                            }
-                          `}
-                          style={{
-                            transitionDelay: index === activeIndex ? '150ms' : '0ms',
-                          }}
-                        >
-                          <p
-                            className={`
-                              text-xs leading-4 text-balance text-white text-center
-                              ${index === activeIndex ? 'block' : 'hidden'}
-                            `}
-                          >
-                            {course.description}
-                          </p>
-                        </div>
-                      </article>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+        <div
+          className="flex items-center gap-2 text-teal-600 font-medium uppercase tracking-wider"
+          style={{
+            fontSize: "clamp(10px, 0.75vw, 12px)",
+            opacity: hovered ? 1 : 0,
+            transform: hovered ? "translateX(0)" : "translateX(-10px)",
+            transition: "opacity 0.3s ease 0.1s, transform 0.35s ease 0.1s",
+          }}
+        >
+          View Project
+          <svg
+            viewBox="0 0 16 16"
+            className="w-3 h-3 fill-none stroke-current stroke-2"
+          >
+            <path
+              d="M3 8h10M9 4l4 4-4 4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
       </div>
-    </>
+
+      <div
+        className="absolute bottom-0 left-0 h-[3px] bg-teal-600 rounded-full"
+        style={{
+          width: hovered ? "100%" : "0%",
+          transition: "width 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+        }}
+      />
+    </div>
+  );
+};
+
+const AnimatedHoverDisclosures = () => {
+  const router = useRouter();
+  const headerRef = useRef(null);
+  const [headerVisible, setHeaderVisible] = useState(false);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHeaderVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="bg-gradient-to-br from-[#FAFAF5] from-70% to-[#DBFFFA] flex flex-col items-center md:!py-20 py-10 px-4 md:px-16 font-sans">
+      <div
+        ref={headerRef}
+        className="text-center md:mb-4 mb-8 max-w-5xl w-full"
+        style={{
+          opacity: headerVisible ? 1 : 0,
+          transform: headerVisible ? "translateY(0)" : "translateY(32px)",
+          transition: "opacity 0.7s ease, transform 0.7s ease",
+        }}
+      >
+        <h1
+          className="font-bold mb-4 text-gray-900"
+          style={{ fontSize: "clamp(28px, 4.5vw, 64px)" }}
+        >
+          Explore Our Works
+        </h1>
+
+        <p
+          className="text-gray-500 leading-relaxed text-balance md:!pb-10 pb-4"
+          style={{ fontSize: "clamp(14px, 1vw, 17px)" }}
+        >
+          Step into our gallery and discover the dedication, creativity, and
+          attention to detail that define every structure we build.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-screen-xl">
+        {courses.map((course, index) => (
+          <AnimatedCard
+            key={course.id}
+            course={course}
+            index={index}
+            router={router}
+          />
+        ))}
+      </div>
+    </div>
   );
 };
 

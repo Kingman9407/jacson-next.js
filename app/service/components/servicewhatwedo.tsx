@@ -54,7 +54,7 @@ const AboutThird: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className=" bg-white">
       {/* Sticky Zoom Section */}
       <div id="zoom-section" className="h-[200vh] relative bg-white">
         {/* Section title (fixed only during section scroll) */}

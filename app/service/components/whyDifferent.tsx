@@ -5,12 +5,12 @@ import whyus from '../assets/service1.svg';
 
 /* -------- Mobile Section -------- */
 const PremiumServicesMobile = () => (
-  <section className="bg-gray-100 py-12 px-6 block lg:hidden !pb-50">
+  <section className="bg-gray-100 px-6 block lg:hidden ">
     <div className="max-w-full mx-auto space-y-10">
 
       {/* Content */}
       <div className="space-y-6 text-center">
-        <p className="!text-2xl text-teal-600 !font-light tracking-wider uppercase !pb-4 !pt-20">
+        <p className="!text-4xl text-teal-600 !font-light tracking-wider uppercase !pb-4 ">
           Why We
         </p>
         <h2 className="!text-3xl font-bold text-gray-900 leading-tight">
@@ -20,8 +20,8 @@ const PremiumServicesMobile = () => (
         </h2>
 
         <p className="!text-base text-gray-600 leading-relaxed !pt-4">
-          With years of expertise, we deliver architectural and design solutions 
-          of unmatched quality. Every project blends functionality with elegance, 
+          With years of expertise, we deliver architectural and design solutions
+          of unmatched quality. Every project blends functionality with elegance,
           reflecting sophistication and the unique vision of each client.
         </p>
 
@@ -62,7 +62,7 @@ const PremiumServicesMobile = () => (
 
 /* -------- Desktop Section -------- */
 const PremiumServicesDesktop = () => (
-  <section className="min-h-screen flex items-center bg-gray-100 py-16 px-8 hidden lg:flex">
+  <section className="  items-center bg-gray-100 py-16 px-8 hidden lg:flex">
     <div className="max-w-full mx-auto grid grid-cols-2 gap-12 items-center !px-20">
 
       {/* Content */}
@@ -79,8 +79,8 @@ const PremiumServicesDesktop = () => (
         </div>
 
         <p className="!text-xl text-gray-600 leading-relaxed max-w-full !pt-7 !pb-5">
-          With years of expertise, we deliver architectural and design solutions 
-          of unmatched quality for clients. Every project blends functionality with elegance, 
+          With years of expertise, we deliver architectural and design solutions
+          of unmatched quality for clients. Every project blends functionality with elegance,
           reflecting sophistication and the unique vision of each client.
         </p>
 

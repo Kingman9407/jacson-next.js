@@ -35,7 +35,7 @@ const ServicesSection: React.FC = () => {
           {/* Left Column */}
           <div className="flex flex-col justify-between gap-5 md:gap-8 h-full">
             {/* Card 1 */}
-           <div className="relative overflow-hidden rounded-2xl group cursor-pointer w-full h-[360px] md:h-full">
+            <div className="relative overflow-hidden rounded-2xl group cursor-pointer w-full h-[360px] md:h-full">
 
               <Image
                 src={ConstructionImg}
@@ -43,7 +43,7 @@ const ServicesSection: React.FC = () => {
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent group-hover:from-black/95 transition-all duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent group-hover:from-black/80 transition-all duration-300" />
               <div className="absolute inset-0 flex flex-col justify-start !p-5 md:!p-20 text-white">
                 <span className="!text-lg md:!text-2xl font-semibold text-gray-300 !mb-2 md:!mb-6 uppercase tracking-wide">
                   General
@@ -69,13 +69,13 @@ const ServicesSection: React.FC = () => {
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20 group-hover:from-black/90 transition-all duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent group-hover:from-black/70 transition-all duration-300" />
                 <div className="absolute inset-0 !p-4 md:!p-8 flex flex-col justify-start text-white">
                   <span className="!text-lg md:!text-xl !font-semibold text-gray-300 !mb-2 uppercase">
                     Plumbing
                   </span>
                   <h3 className="!text-xl md:!text-3xl !font-bold !mb-4 uppercase">
-                   Plumbing Work
+                    Plumbing Work
                   </h3>
                   <ul className="!space-y-2 !text-sm md:!text-xl !mb-5 uppercase">
                     <li>• Installing</li>
@@ -93,7 +93,7 @@ const ServicesSection: React.FC = () => {
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20 group-hover:from-black/90 transition-all duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent group-hover:from-black/70 transition-all duration-300" />
                 <div className="absolute inset-0 !p-4 md:!p-8 flex flex-col justify-start text-white">
                   <span className="!text-lg md:!text-xl !font-semibold text-gray-300 !mb-2 uppercase">
                     Electrician
@@ -122,7 +122,7 @@ const ServicesSection: React.FC = () => {
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20 group-hover:from-black/90 transition-all duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent group-hover:from-black/70 transition-all duration-300" />
               <div className="absolute inset-0 !p-6 md:!p-10 flex flex-col justify-top text-white">
                 <span className="!text-lg md:!text-2xl !font-semibold text-gray-300 !mb-2 md:!mb-4 uppercase">
                   Remodeling
@@ -164,7 +164,7 @@ const ServicesSection: React.FC = () => {
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20 group-hover:from-black/90 transition-all duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent group-hover:from-black/70 transition-all duration-300" />
                   <div className="absolute inset-0 !p-4 md:!p-8 flex flex-col justify-start text-white">
                     <span className="!text-lg md:!text-xl !font-semibold text-gray-300 !mb-2 uppercase">
                       {card.category}
@@ -190,7 +190,7 @@ const ServicesSection: React.FC = () => {
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20 group-hover:from-black/90 transition-all duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent group-hover:from-black/70 transition-all duration-300" />
               <div className="absolute inset-0 !p-6 md:!p-10 flex flex-col justify-start text-white">
                 <span className="!text-xl  md:!text-2xl !font-semibold text-gray-300 !mb-2 md:!mb-4 uppercase">
                   Custom Home Construction

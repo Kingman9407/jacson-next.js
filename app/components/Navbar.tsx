@@ -5,7 +5,7 @@ import React, { useLayoutEffect, useRef, useEffect, useState } from "react"
 import { gsap } from "gsap"
 import { usePathname } from "next/navigation"
 import logo from "../assets/icons/logob.png"
-import ContactIcon from '../assets/icons/Contactus.svg'; 
+import ContactIcon from '../assets/icons/Contactus.svg';
 
 const Navbar = () => {
   const pathname = usePathname()
@@ -107,120 +107,120 @@ const Navbar = () => {
   }, [isMobileMenuOpen, drawerWidth])
 
   // Highlight animation - COMPLETELY REWRITTEN
-useLayoutEffect(() => {
-  if (!navRef.current || !navWrapperRef.current || !highlightRef.current) return
+  useLayoutEffect(() => {
+    if (!navRef.current || !navWrapperRef.current || !highlightRef.current) return
 
-  const links = navRef.current.querySelectorAll("li a")
-  if (!links || links.length === 0) return
+    const links = navRef.current.querySelectorAll("li a")
+    if (!links || links.length === 0) return
 
-  // Copy refs to local variables to prevent stale ref issues
-  const highlightEl = highlightRef.current
-  const navWrapperEl = navWrapperRef.current
-  const linksArr = Array.from(links) as HTMLElement[]
+    // Copy refs to local variables to prevent stale ref issues
+    const highlightEl = highlightRef.current
+    const navWrapperEl = navWrapperRef.current
+    const linksArr = Array.from(links) as HTMLElement[]
 
-  // Find the active link based on current pathname
-  const activeLink = linksArr.find(
-    (link) => link.getAttribute("href") === pathname
-  ) || null
+    // Find the active link based on current pathname
+    const activeLink = linksArr.find(
+      (link) => link.getAttribute("href") === pathname
+    ) || null
 
-  // Kill all existing animations on setup
-  gsap.killTweensOf([highlightEl, ...linksArr])
+    // Kill all existing animations on setup
+    gsap.killTweensOf([highlightEl, ...linksArr])
 
-  // Set initial state
-  gsap.set(linksArr, { color: "#000" })
+    // Set initial state
+    gsap.set(linksArr, { color: "#000" })
 
-  // Position highlight on active link initially
-  if (activeLink) {
-    const rect = activeLink.getBoundingClientRect()
-    const wrapperRect = navWrapperEl.getBoundingClientRect()
-    
-    gsap.set(highlightEl, {
-      x: rect.left - wrapperRect.left,
-      y: rect.top - wrapperRect.top,
-      width: rect.width,
-      height: rect.height,
-      opacity: 1
-    })
-    gsap.set(activeLink, { color: "#fff" })
-  } else {
-    gsap.set(highlightEl, { opacity: 0 })
-  }
+    // Position highlight on active link initially
+    if (activeLink) {
+      const rect = activeLink.getBoundingClientRect()
+      const wrapperRect = navWrapperEl.getBoundingClientRect()
 
-  const moveToActive = () => {
-    if (!activeLink) {
-      gsap.to(highlightEl, { opacity: 0, duration: 0.2, ease: "power2.in" })
-      return
+      gsap.set(highlightEl, {
+        x: rect.left - wrapperRect.left,
+        y: rect.top - wrapperRect.top,
+        width: rect.width,
+        height: rect.height,
+        opacity: 1
+      })
+      gsap.set(activeLink, { color: "#fff" })
+    } else {
+      gsap.set(highlightEl, { opacity: 0 })
     }
 
-    const rect = activeLink.getBoundingClientRect()
-    const wrapperRect = navWrapperEl.getBoundingClientRect()
+    const moveToActive = () => {
+      if (!activeLink) {
+        gsap.to(highlightEl, { opacity: 0, duration: 0.2, ease: "power2.in" })
+        return
+      }
 
-    gsap.to(highlightEl, {
-      x: rect.left - wrapperRect.left,
-      y: rect.top - wrapperRect.top,
-      width: rect.width,
-      height: rect.height,
-      opacity: 1,
-      duration: 0.3,
-      ease: "power2.out"
-    })
+      const rect = activeLink.getBoundingClientRect()
+      const wrapperRect = navWrapperEl.getBoundingClientRect()
 
-    gsap.to(activeLink, { color: "#fff", duration: 0.2, ease: "none" })
-  }
+      gsap.to(highlightEl, {
+        x: rect.left - wrapperRect.left,
+        y: rect.top - wrapperRect.top,
+        width: rect.width,
+        height: rect.height,
+        opacity: 1,
+        duration: 0.3,
+        ease: "power2.out"
+      })
 
-  const handleMouseEnter = (e: Event) => {
-    const target = e.currentTarget as HTMLElement
-    const rect = target.getBoundingClientRect()
-    const wrapperRect = navWrapperEl.getBoundingClientRect()
+      gsap.to(activeLink, { color: "#fff", duration: 0.2, ease: "none" })
+    }
 
-    gsap.killTweensOf([highlightEl, ...linksArr])
-    gsap.set(linksArr, { color: "#000" })
+    const handleMouseEnter = (e: Event) => {
+      const target = e.currentTarget as HTMLElement
+      const rect = target.getBoundingClientRect()
+      const wrapperRect = navWrapperEl.getBoundingClientRect()
 
-    gsap.to(highlightEl, {
-      x: rect.left - wrapperRect.left,
-      y: rect.top - wrapperRect.top,
-      width: rect.width,
-      height: rect.height,
-      opacity: 1,
-      duration: 0.3,
-      ease: "power2.out"
-    })
+      gsap.killTweensOf([highlightEl, ...linksArr])
+      gsap.set(linksArr, { color: "#000" })
 
-    gsap.to(target, { color: "#fff", duration: 0.2, ease: "none" })
-  }
+      gsap.to(highlightEl, {
+        x: rect.left - wrapperRect.left,
+        y: rect.top - wrapperRect.top,
+        width: rect.width,
+        height: rect.height,
+        opacity: 1,
+        duration: 0.3,
+        ease: "power2.out"
+      })
 
-  const handleMouseLeave = () => {
-    gsap.killTweensOf([highlightEl, ...linksArr])
-    gsap.set(linksArr, { color: "#000" })
-    moveToActive()
-  }
+      gsap.to(target, { color: "#fff", duration: 0.2, ease: "none" })
+    }
 
-  // Add event listeners
-  linksArr.forEach((link) => {
-    link.addEventListener("mouseenter", handleMouseEnter)
-    link.addEventListener("mouseleave", handleMouseLeave)
-  })
+    const handleMouseLeave = () => {
+      gsap.killTweensOf([highlightEl, ...linksArr])
+      gsap.set(linksArr, { color: "#000" })
+      moveToActive()
+    }
 
-  // Cleanup
-  return () => {
+    // Add event listeners
     linksArr.forEach((link) => {
-      link.removeEventListener("mouseenter", handleMouseEnter)
-      link.removeEventListener("mouseleave", handleMouseLeave)
+      link.addEventListener("mouseenter", handleMouseEnter)
+      link.addEventListener("mouseleave", handleMouseLeave)
     })
-    gsap.killTweensOf([highlightEl, ...linksArr])
-  }
-}, [pathname])
+
+    // Cleanup
+    return () => {
+      linksArr.forEach((link) => {
+        link.removeEventListener("mouseenter", handleMouseEnter)
+        link.removeEventListener("mouseleave", handleMouseLeave)
+      })
+      gsap.killTweensOf([highlightEl, ...linksArr])
+    }
+  }, [pathname])
 
   return (
     <>
       <nav
         ref={navbarRef}
-        className="fixed top-[10px] left-[15px] right-[15px] max-w-[1920px] bg-gray-100 z-50 rounded-xl min-h-[62px] px-5 shadow-md border !border-gray-400 transition-all duration-700 ease-in-out"
+        className="fixed top-[10px] left-[15px] right-[15px] max-w-[1920px] bg-gray-100 z-50 rounded-xl min-h-[62px]  shadow-md border !border-gray-400 transition-all duration-700 ease-in-out"
       >
         <div className="flex items-center justify-between h-full min-h-[65px] !px-4 sm:!px-8 lg:!px-10 xl:!px-14">
           {/* Left: Logo */}
           <div className="flex-shrink-0 h-full flex items-center">
-            <Link href="/" className="flex items-center h-full">
+            <Link href="/" className="flex items-center h-full !pr-15">
               <Image
                 src={logo}
                 alt="Logo"
@@ -298,7 +298,7 @@ useLayoutEffect(() => {
       <div
         ref={mobileMenuRef}
         className="lg:hidden fixed top-0 right-0 h-full bg-white/95 backdrop-blur-xl shadow-2xl z-[60] hidden overflow-y-auto border-l border-gray-200/50"
-        style={{ 
+        style={{
           width: `${drawerWidth}px`,
           transform: `translateX(${drawerWidth}px)`
         }}
@@ -326,83 +326,78 @@ useLayoutEffect(() => {
         </div>
 
         {/* Navigation */}
-      <div className="flex flex-col justify-between" style={{ minHeight: 'calc(100vh - 97px)' }}>
-  <nav className="!p-3 !space-y-1">
-    {/* Home */}
-    <Link
-      href="/"
-      className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${
-        pathname === "/"
-          ? "!text-teal-600 font-medium"
-          : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
-      }`}
-      onClick={closeMobileMenu}
-    >
-      Home
-    </Link>
+        <div className="flex flex-col justify-between" style={{ minHeight: 'calc(100vh - 97px)' }}>
+          <nav className="!p-3 !space-y-1">
+            {/* Home */}
+            <Link
+              href="/"
+              className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${pathname === "/"
+                ? "!text-teal-600 font-medium"
+                : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
+                }`}
+              onClick={closeMobileMenu}
+            >
+              Home
+            </Link>
 
-    <div className="!border !border-gray-200"></div>
+            <div className="!border !border-gray-200"></div>
 
-    {/* About */}
-    <Link
-      href="/about"
-      className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${
-        pathname === "/about"
-          ? "!text-teal-600 font-medium"
-          : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
-      }`}
-      onClick={closeMobileMenu}
-    >
-      About Us
-    </Link>
+            {/* About */}
+            <Link
+              href="/about"
+              className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${pathname === "/about"
+                ? "!text-teal-600 font-medium"
+                : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
+                }`}
+              onClick={closeMobileMenu}
+            >
+              About Us
+            </Link>
 
-    <div className="!border !border-gray-200"></div>
+            <div className="!border !border-gray-200"></div>
 
-    {/* Projects */}
-    <Link
-      href="/projects"
-      className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${
-        pathname === "/projects"
-          ? "!text-teal-600 font-medium"
-          : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
-      }`}
-      onClick={closeMobileMenu}
-    >
-      Projects
-    </Link>
+            {/* Projects */}
+            <Link
+              href="/projects"
+              className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${pathname === "/projects"
+                ? "!text-teal-600 font-medium"
+                : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
+                }`}
+              onClick={closeMobileMenu}
+            >
+              Projects
+            </Link>
 
-    <div className="!border !border-gray-200"></div>
+            <div className="!border !border-gray-200"></div>
 
-    {/* Services */}
-    <Link
-      href="/service"
-      className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${
-        pathname === "/services"
-          ? "!text-teal-600 font-medium"
-          : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
-      }`}
-      onClick={closeMobileMenu}
-    >
-      Services
-    </Link>
-  </nav>
+            {/* Services */}
+            <Link
+              href="/service"
+              className={`block !px-4 !py-3 rounded-lg transition-all duration-200 ${pathname === "/services"
+                ? "!text-teal-600 font-medium"
+                : "text-gray-700 hover:text-teal-600 hover:bg-gray-50 active:bg-gray-100"
+                }`}
+              onClick={closeMobileMenu}
+            >
+              Services
+            </Link>
+          </nav>
 
-  {/* Footer CTA */}
-  {/* Footer CTA */}
-<div className=" border-t border-gray-100">
-  <Link
-    href="/contact"
-    onClick={closeMobileMenu}
-    className={`flex items-center justify-center gap-3  rounded-xl bg-gradient-to-r from-teal-600 to-teal-700 !text-white !py-3 !mx-2  font-semibold transition-all duration-300 hover:scale-105 hover:from-teal-700 hover:to-teal-800 shadow-md hover:shadow-lg ${
-      pathname === "/contact" ? "ring-2 ring-offset-2 ring-teal-600" : ""
-    }`}
-  >
-    <Image src={ContactIcon} alt="Contact Icon" width={20} height={20} />
-    Contact Us
-  </Link>
-</div>
+          {/* Footer CTA */}
+          {/* Footer CTA */}
+          <div className=" border-t border-gray-100">
+            <Link
+              href="/contact"
+              onClick={closeMobileMenu}
+              className={`flex items-center justify-center gap-3  rounded-xl bg-gradient-to-r from-teal-600 to-teal-700 !text-white !py-3 !mx-2  font-semibold transition-all duration-300 hover:scale-105 hover:from-teal-700 hover:to-teal-800 shadow-md hover:shadow-lg ${pathname === "/contact" ? "ring-2 ring-offset-2 ring-teal-600" : ""
+                }`}
+            >
+              <Image src={ContactIcon} alt="Contact Icon" width={20} height={20} />
+              Contact Us
+            </Link>
+          </div>
 
-</div>
+        </div>
 
 
       </div>

@@ -36,18 +36,18 @@ const AboutDesktopFourth = () => {
         duration: 0.8,
         ease: 'power2.out'
       })
-      .to(visionRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power2.out'
-      }, '-=0.4')
-      .to(valuesRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power2.out'
-      }, '-=0.4');
+        .to(visionRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power2.out'
+        }, '-=0.4')
+        .to(valuesRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power2.out'
+        }, '-=0.4');
     }, sectionRef);
 
     return () => ctx.revert();
@@ -58,7 +58,7 @@ const AboutDesktopFourth = () => {
       <div className="max-w-3xl w-full p-12 space-y-16">
         {/* Mission Section */}
         <div className="flex items-center !pt-10 !pb-10" ref={missionRef}>
-          <div className="flex-shrink-0 mr-8">
+          <div className="flex-shrink-0 ">
             <div className="w-40 aspect-square !border-2 !border-gray-400 rounded-full flex items-center justify-center">
               <span className="!text-3xl font-light text-gray-600">01</span>
             </div>
@@ -68,7 +68,7 @@ const AboutDesktopFourth = () => {
               MISSION
             </h2>
             <p className="text-gray-800 text-lg leading-relaxed !ml-20">
-              To deliver world-class architectural and real estate solutions that 
+              To deliver world-class architectural and real estate solutions that
               blend innovation, comfort, and sustainability
             </p>
           </div>
@@ -76,7 +76,7 @@ const AboutDesktopFourth = () => {
 
         {/* Vision Section */}
         <div className="flex items-center !pt-10 !pb-10" ref={visionRef}>
-          <div className="flex-shrink-0 mr-8">
+          <div className="flex-shrink-0 ">
             <div className="w-40 aspect-square !border-2 !border-gray-400 rounded-full flex items-center justify-center">
               <span className="!text-3xl !font-light text-gray-600">02</span>
             </div>
@@ -86,7 +86,7 @@ const AboutDesktopFourth = () => {
               VISION
             </h2>
             <p className="text-gray-800 text-lg leading-relaxed !ml-20">
-              To be the most trusted real estate brand, known for creating 
+              To be the most trusted real estate brand, known for creating
               iconic spaces that inspire lifestyles
             </p>
           </div>
@@ -94,7 +94,7 @@ const AboutDesktopFourth = () => {
 
         {/* Values Section */}
         <div className="flex items-center !pt-10 !pb-10" ref={valuesRef}>
-          <div className="flex-shrink-0 mr-8">
+          <div className="flex-shrink-0 ">
             <div className="w-40 aspect-square !border-2 !border-gray-400 rounded-full flex items-center justify-center">
               <span className="!text-3xl font-light text-gray-600">03</span>
             </div>
@@ -144,29 +144,29 @@ const AboutMobileFourth = () => {
         duration: 0.8,
         ease: 'power2.out'
       })
-      .to(visionRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power2.out'
-      }, '-=0.4')
-      .to(valuesRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power2.out'
-      }, '-=0.4');
+        .to(visionRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power2.out'
+        }, '-=0.4')
+        .to(valuesRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power2.out'
+        }, '-=0.4');
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <div className="bg-white min-h-screen flex items-center justify-center p-8" ref={sectionRef}>
+    <div className="bg-white  flex items-center justify-center " ref={sectionRef}>
       <div className="max-w-3xl w-full !p-4">
         {/* Mission Section */}
-        <div className="flex items-center mb-16 !pt-10 !pb-10" ref={missionRef}>
-          <div className="flex-shrink-0 mr-8">
+        <div className="flex items-center  !pt-10 !pb-5" ref={missionRef}>
+          <div className="flex-shrink-0 ">
             <div className="w-25 aspect-square !border-2 !border-gray-400 rounded-full flex items-center justify-center !mb-4">
               <span className="!text-4xl font-light text-gray-600">01</span>
             </div>
@@ -176,15 +176,15 @@ const AboutMobileFourth = () => {
               MISSION
             </h2>
             <p className="text-gray-800 text-xs leading-relaxed !ml-7">
-              To deliver world-class architectural and real estate solutions that 
+              To deliver world-class architectural and real estate solutions that
               blend innovation, comfort and sustainability
             </p>
           </div>
         </div>
 
         {/* Vision Section */}
-        <div className="flex items-center mb-16 !pt-10 !pb-10" ref={visionRef}>
-          <div className="flex-shrink-0 mr-8">
+        <div className="flex items-center  !pt-10 !pb-5" ref={visionRef}>
+          <div className="flex-shrink-0 ">
             <div className="w-25 aspect-square !border-2 !border-gray-400 rounded-full flex items-center justify-center">
               <span className="!text-4xl !font-light text-gray-600">02</span>
             </div>
@@ -194,7 +194,7 @@ const AboutMobileFourth = () => {
               VISION
             </h2>
             <p className="text-gray-800 text-xs leading-relaxed !ml-7">
-              To be the most trusted real estate brand, known for creating 
+              To be the most trusted real estate brand, known for creating
               iconic spaces that inspire lifestyles
             </p>
           </div>
@@ -202,7 +202,7 @@ const AboutMobileFourth = () => {
 
         {/* Values Section */}
         <div className="flex items-center !pt-10 !pb-10" ref={valuesRef}>
-          <div className="flex-shrink-0 mr-8">
+          <div className="flex-shrink-0 ">
             <div className="w-25 aspect-square !border-2 !border-gray-400 rounded-full flex items-center justify-center">
               <span className="!text-4xl font-light text-gray-600">03</span>
             </div>

@@ -4,129 +4,42 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 // Import images
-import card1 from '../assets/card1.jpg';
-import card2 from '../assets/card2.svg';
-import card3 from '../assets/card3.svg';
-import card4 from '../assets/card4.svg';
-import card5 from '../assets/card5.svg';
-import card6 from '../assets/card6.svg';
+import card1 from '../assets/exterior/exterior5/pe1.jpg';
+import card2 from '../assets/exterior/exterior6/pf1.jpg';
+import card3 from '../assets/exterior/exterior7/pg1.jpg';
+import card4 from '../assets/exterior/exterior8/ph1.jpg';
+
 
 const ProjectGrid = () => {
   const cardData = [
     { 
-      id: 1, 
+      id: 5, 
       title: "Smart Money Solutions", 
       content: "The interior features a sleek, functional workspace built for efficiency.", 
       image: card1,
-      details: {
-        title: "OCEANFRONT VILLA",
-        subtitle: "Our modern business space designs reflect professionalism and creativity",
-        rating: 4.83,
-        totalRatings: 4.83,
-        tags: ["Luxury Home", "Coastal Retreat", "Modern Design"],
-        location: "Pondicherry",
-        scope: "Architectural Design",
-        area: "14650 Sq Ft",
-        status: "Completed",
-        timeline: "4 Month",
-        clientName: "Ashok"
-      }
-    },
-    { 
-      id: 2, 
-      title: "Modern Penthouse", 
-      content: "Urban luxury with breathtaking city views", 
-      image: card2,
-      details: {
-        title: "MODERN PENTHOUSE",
-        subtitle: "Urban luxury with breathtaking city views",
-        rating: 4.67,
-        totalRatings: 4.67,
-        tags: ["Luxury Home", "Urban Living", "Penthouse"],
-        location: "Chennai",
-        scope: "Interior Design",
-        area: "8500 Sq Ft",
-        status: "In Progress",
-        timeline: "6 Month",
-        clientName: "Priya"
-      }
-    },
-    { 
-      id: 3, 
-      title: "Garden Estate", 
-      content: "Harmonious blend of nature and architecture", 
-      image: card3,
-      details: {
-        title: "GARDEN ESTATE",
-        subtitle: "Harmonious blend of nature and architecture",
-        rating: 4.92,
-        totalRatings: 4.92,
-        tags: ["Estate", "Garden Design", "Sustainable"],
-        location: "Bangalore",
-        scope: "Landscape & Architecture",
-        area: "25000 Sq Ft",
-        status: "Completed",
-        timeline: "8 Month",
-        clientName: "Rajesh"
-      }
-    },
-    { 
-      id: 4, 
-      title: "Contemporary Loft", 
-      content: "Industrial meets modern sophistication", 
-      image: card4,
-      details: {
-        title: "CONTEMPORARY LOFT",
-        subtitle: "Industrial meets modern sophistication",
-        rating: 4.75,
-        totalRatings: 4.75,
-        tags: ["Loft", "Industrial", "Contemporary"],
-        location: "Mumbai",
-        scope: "Interior Design",
-        area: "5200 Sq Ft",
-        status: "Planning",
-        timeline: "3 Month",
-        clientName: "Kavitha"
-      }
-    },
-    { 
-      id: 5, 
-      title: "Beachside Resort", 
-      content: "Tropical paradise with modern amenities", 
-      image: card5,
-      details: {
-        title: "BEACHSIDE RESORT",
-        subtitle: "Tropical paradise with modern amenities",
-        rating: 4.89,
-        totalRatings: 4.89,
-        tags: ["Resort", "Hospitality", "Tropical"],
-        location: "Kerala",
-        scope: "Master Planning",
-        area: "45000 Sq Ft",
-        status: "Under Construction",
-        timeline: "12 Month",
-        clientName: "Resort Group"
-      }
     },
     { 
       id: 6, 
-      title: "Heritage Restoration", 
-      content: "Preserving history with modern functionality", 
-      image: card6,
-      details: {
-        title: "HERITAGE RESTORATION",
-        subtitle: "Preserving history with modern functionality",
-        rating: 4.95,
-        totalRatings: 4.95,
-        tags: ["Heritage", "Restoration", "Conservation"],
-        location: "Jaipur",
-        scope: "Restoration & Design",
-        area: "18500 Sq Ft",
-        status: "Completed",
-        timeline: "10 Month",
-        clientName: "Heritage Trust"
-      }
+      title: "Modern Penthouse", 
+      content: "Urban luxury with breathtaking city views", 
+      image: card2,
     },
+    { 
+      id: 7, 
+      title: "Garden Estate", 
+      content: "Harmonious blend of nature and architecture", 
+      image: card3,
+  
+      },
+    { 
+      id: 8, 
+      title: "Contemporary Loft", 
+      content: "Industrial meets modern sophistication", 
+      image: card4,
+     
+    },
+  
+    
   ];
 
   return (

@@ -41,7 +41,7 @@ const AboutFifthMobile = () => {
 
   return (
     <div
-      className="flex flex-col !pb-40"
+      className="flex flex-col "
       style={{
         background:
           "linear-gradient(to right, #F6F6E2 0%, #F6F6E2 28%, rgba(255,255,255,0.2) 38%, rgba(255,255,255,0.1) 44%, #DBFFFA 62%, #DBFFFA 100%)",
@@ -119,15 +119,15 @@ const AboutFifthDesktop = () => {
 
   return (
     <div
-      className="justify-center items-center min-h-screen flex"
+      className="justify-center items-center flex"
       style={{
         background:
           "linear-gradient(to right, #F6F6E2 0%, #F6F6E2 28%, rgba(255,255,255,0.2) 38%, rgba(255,255,255,0.1) 44%, #DBFFFA 62%, #DBFFFA 100%)",
       }}
     >
-      <div className="flex flex-row max-w-[1800px] gap-50">
+      <div className="flex flex-row max-w-[1800px] gap-50 my-10">
         {/* Column 1 - Rotating List */}
-        <div className="basis-[40%] min-h-screen flex items-center justify-center !p-6">
+        <div className="basis-[40%] flex items-center justify-center !p-6">
           <div className="relative w-98 h-[450px] flex flex-col items-center justify-center overflow-hidden">
             {items.map((item, index) => {
               const offset = (index - currentIndex + items.length) % items.length;

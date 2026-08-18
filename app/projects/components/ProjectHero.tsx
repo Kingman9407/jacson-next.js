@@ -4,16 +4,16 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 
-import slide1 from "../assets/Slide1.svg";
-import slide2 from "../assets/Slide2.svg";
-import slide3 from "../assets/Slide3.svg";
-import slide4 from "../assets/Slide4.svg";
+import slide1 from "../assets/Slide6.jpg";
+import slide2 from "../assets/Slide8.jpg";
+import slide3 from "../assets/Slide3.jpg";
+import slide4 from "../assets/Slide7.jpg";
 
 const slides = [
-  { image: slide1, title: "TURNING IDEAS INTO LANDMARK" },
-  { image: slide2, title: "SMART & MODERN PROPERTY DESIGN" },
-  { image: slide3, title: "CRAFT MODERN LIVING SPACES" },
-  { image: slide4, title: "WE CREATE AMAZING DESIGNS" },
+  { image: slide1, title: "TURNING IDEAS INTO LANDMARK", label: "PIONEERING MODERN HOME CONSTRUCTION" },
+  { image: slide2, title: "SMART & MODERN PROPERTY DESIGN", label: "CRAFTING PREMIUM CULINARY ENVIRONMENTS" },
+  { image: slide3, title: "CRAFT MODERN LIVING SPACES", label: "ENGINEERING ELEGANT TRANSITIONS" },
+  { image: slide4, title: "WE CREATE AMAZING DESIGNS", label: "DELIVERING LUXURY LIVING SPACES" },
 ];
 
 interface ProjectHeroProps {
@@ -46,7 +46,7 @@ const ProjectHeroDesktop: React.FC<ProjectHeroProps> = ({ padding = "p-3" }) => 
       <div ref={slideRef} className="relative w-full h-full">
         <Image
           src={slides[current].image}
-          alt={`Slide ${current + 1}`}
+          alt={slides[current].label}
           fill
           className="object-cover rounded-xl"
           priority
@@ -54,6 +54,9 @@ const ProjectHeroDesktop: React.FC<ProjectHeroProps> = ({ padding = "p-3" }) => 
         <div
           className={`absolute inset-0 flex flex-col justify-end items-center text-white text-center ${padding}`}
         >
+          <span className="!text-sm md:!text-base !font-medium !tracking-[0.3em] !uppercase !mb-2 opacity-80">
+            {slides[current].label}
+          </span>
           <h2 className="!text-3xl md:!text-6xl !font-extralight !leading-loose !mb-5">
             {slides[current].title}
           </h2>
@@ -62,9 +65,8 @@ const ProjectHeroDesktop: React.FC<ProjectHeroProps> = ({ padding = "p-3" }) => 
               <span
                 key={index}
                 onClick={() => setCurrent(index)}
-                className={`block h-3 rounded-full cursor-pointer transition-all duration-300 ${
-                  index === current ? "bg-white w-6" : "bg-white/40 w-3"
-                }`}
+                className={`block h-3 rounded-full cursor-pointer transition-all duration-300 ${index === current ? "bg-white w-6" : "bg-white/40 w-3"
+                  }`}
               />
             ))}
           </div>
@@ -96,35 +98,38 @@ const ProjectHeroMobile: React.FC<ProjectHeroProps> = ({ padding = "p-3" }) => {
   }, [current]);
 
   return (
-<div className="block lg:hidden relative overflow-hidden z-10 !mt-25 !mx-2 !rounded-3xl">
-  <div ref={slideRef} className="relative  aspect-[16/10]">
-    <Image
-      src={slides[current].image}
-      alt={`Slide ${current + 1}`}
-      className="object-cover rounded-lg"
-      fill
-      priority
-    />
-    <div
-      className={`absolute inset-0 flex flex-col justify-end items-center text-white text-center ${padding}`}
-    >
-      <h2 className="!text-xl sm:!text-3xl !font-light !leading-snug !mb-3">
-        {slides[current].title}
-      </h2>
-      <div className="flex justify-center gap-2 !mb-3">
-        {slides.map((_, index) => (
-          <span
-            key={index}
-            onClick={() => setCurrent(index)}
-            className={`block h-2 rounded-full cursor-pointer transition-all duration-300 ${
-              index === current ? "bg-white w-4" : "bg-white/40 w-2"
-            }`}
-          />
-        ))}
+    <div className="block lg:hidden relative overflow-hidden z-10 !mt-25 !mx-2 !rounded-3xl">
+      <div ref={slideRef} className="relative  aspect-[16/10]">
+        <Image
+          src={slides[current].image}
+          alt={slides[current].label}
+          className="object-cover rounded-lg"
+          fill
+          priority
+        />
+        <div
+          className={`absolute inset-0 flex flex-col justify-end items-center text-white text-center ${padding}`}
+        >
+          <span className="!text-[10px] sm:!text-xs !font-medium !tracking-[0.2em] !uppercase !mb-1 opacity-80">
+            {slides[current].label}
+          </span>
+          <h2 className="!text-xl sm:!text-3xl !font-light !leading-snug !mb-3">
+            {slides[current].title}
+          </h2>
+          <div className="flex justify-center gap-2 !mb-3">
+            {slides.map((_, index) => (
+              <span
+                key={index}
+                onClick={() => setCurrent(index)}
+                className={`block h-2 rounded-full cursor-pointer transition-all duration-300 ${index === current ? "bg-white w-4" : "bg-white/40 w-2"
+                  }`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
+
     </div>
-  </div>
-</div>
 
   );
 };

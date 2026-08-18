@@ -1,6 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./src/**/*.{html,js,jsx,ts,tsx}"],
+  content: [
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
   theme: {
     extend: {
       fontFamily: {
@@ -8,8 +12,10 @@ export default {
         playfair: ['var(--font-playfair)'],
         inter: ['var(--font-inter)'],
       },
+      screens: {
+        'xxl': '1800px', // custom breakpoint
+      },
     },
   },
   plugins: [],
 };
-
